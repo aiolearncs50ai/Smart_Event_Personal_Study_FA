@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درس ۱: کالیبراسیون احتمال (Probability Calibration)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f1f5f9; color: #0f172a; font-family: Tahoma, Vazirmatn, Arial, sans-serif; line-height: 1.9; overflow-x: hidden; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 48px; }
+  .nav { margin-bottom: 14px; font-size: 13px; }
+  .nav a { color: #2563eb; text-decoration: none; font-weight: 700; }
+  .hero { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 22px 26px; border-radius: 14px; margin-bottom: 18px; }
+  .hero h1 { margin: 0; font-size: 21px; }
+  .hero p { margin: 6px 0 0; color: #cbd5e1; font-size: 13.5px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  h2 { color: #1e3a8a; margin: 0 0 10px; font-size: 17px; border-bottom: 2px solid #eff6ff; padding-bottom: 6px; }
+  .box { background: #eff6ff; border-inline-start: 4px solid #2563eb; padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .warn { background: #fef2f2; border-inline-start: 4px solid #dc2626; padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .ok { background: #ecfdf5; border-inline-start: 4px solid #059669; padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: right; }
+  th { background: #f8fafc; color: #1e3a8a; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; direction: ltr; display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+  svg { width: 100%; max-width: 560px; height: auto; display: block; margin: 12px auto; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 12px 36px; }
+    .hero { padding: 18px 16px; }
+    .hero h1 { font-size: 18px; line-height: 1.5; }
+    .card { padding: 15px 14px; }
+    h2 { font-size: 15.5px; }
+    body { font-size: 14px; line-height: 1.85; }
+    table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    th, td { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a href="index.html">← بازگشت به فهرست آموزش‌ها</a></div>
+  <div class="hero">
+    <h1>درس ۱: کالیبراسیون احتمال (Probability Calibration) به زبان ساده</h1>
+    <p>چرا «احتمال دقیق» از «حدس زدن برچسب ۰ و ۱» در مدیریت ظرفیت مهم‌تر است؟</p>
+  </div>
+
+  <div class="card">
+    <h2>۱. مثال روزمره: گزارشگر هواشناسی</h2>
+    <p>فرض کن دو اپلیکیشن هواشناسی داریم:</p>
+    <ul>
+      <li><strong>اپ اول</strong> فقط ترتیب را درست می‌گوید (مثلاً می‌گوید فردا از پس‌فردا بارانی‌تر است)، اما در روزهایی که می‌گوید <strong>«احتمال باران ۸۰٪ است»</strong>، در عمل فقط ۴۰٪ مواقع باران می‌بارد!</li>
+      <li><strong>اپ دوم</strong> ممکن است ترتیبش کمی ساده‌تر باشد، اما هر وقت می‌گوید <strong>«احتمال باران ۷۰٪ است»</strong>، واقعاً در ۷۰ روز از ۱۰۰ روزِ شبیه به آن باران می‌بارد.</li>
+    </ul>
+    <div class="box">
+      <strong>تعریف کالیبراسیون در یک جمله:</strong> کالیبراسیون یعنی عددی که مدل به عنوان احتمال خروجی می‌دهد، با <strong>واقعیتِ دنیای واقعی</strong> هماهنگ باشد (اگر برای ۱۰۰ نفر پیش‌بینی ۰.۷۰ داد، حدود ۷۰ نفرشان واقعاً حاضر شوند).
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>۲. چرا مدل‌های درختی نیاز به کالیبراسیون دارند؟</h2>
+    <p>مدل‌هایی مثل <code>Random Forest</code>، <code>LightGBM</code> و <code>XGBoost</code> برای جدا کردن کلاس‌ها (مرتب‌سازی اینکه چه کسی بیشتر احتمال حضور دارد) عالی هستند؛ یعنی <code>ROC-AUC</code> بالایی می‌گیرند. اما:</p>
+    <ul>
+      <li>درخت‌ها معمولاً احتمال‌ها را یا به سمت وسط (۰.۳–۰.۷) هل می‌دهند (مثل Random Forest) یا بیش‌ازحد مطمئن و افراطی می‌کنند (مثل ۰.۹۵ و ۰.۰۵).</li>
+      <li>اگر عدد احتمال دقیق نباشد، وقتی در مرحله بعد می‌خواهیم احتمال ۱۰۰ نفر را جمع بزنیم تا ظرفیت سالن را بفهمیم، جمعیت کل را اشتباه (کمتر یا بیشتر از واقعیت) تخمین می‌زنیم!</li>
+    </ul>
+    <svg viewBox="0 0 520 260">
+      <line x1="60" y1="220" x2="480" y2="220" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="60" y1="20" x2="60" y2="220" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="60" y1="220" x2="460" y2="20" stroke="#0f172a" stroke-width="2" stroke-dasharray="6,4"/>
+      <polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="80,210 160,185 260,120 360,50 440,28"/>
+      <polyline fill="none" stroke="#059669" stroke-width="2.8" points="80,208 160,170 260,122 360,72 440,32"/>
+      <text x="270" y="248" text-anchor="middle" font-size="12" fill="#475569">احتمال پیش‌بینی‌شده توسط مدل</text>
+      <text x="22" y="125" text-anchor="middle" font-size="12" fill="#475569" transform="rotate(-90 22 125)">حضور واقعی</text>
+      <text x="340" y="42" font-size="11" fill="#0f172a">خط ایده‌آل (y = x)</text>
+      <text x="115" y="198" font-size="11" fill="#dc2626">مدل خام (منحرف)</text>
+      <text x="300" y="102" font-size="11" fill="#059669">مدل کالیبره‌شده</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h2>۳. دو روش معروف کالیبراسیون که در پروژه استفاده کردیم</h2>
+    <table>
+      <tr><th>روش</th><th>چطور کار می‌کند؟ (ساده)</th><th>کی بهتر است؟</th></tr>
+      <tr><td><strong>Platt Scaling (Sigmoid)</strong></td><td>یک منحنی Sشکل (رگرسیون لجستیک تک‌متغیره) روی خروجی خام مدل می‌اندازد تا احتمال‌ها را نرم تنظیم کند.</td><td>وقتی داده کم است یا خطا شکل S منظم دارد.</td></tr>
+      <tr><td><strong>Isotonic Regression</strong></td><td>یک تابع پله‌ای غیرنزولی یاد می‌گیرد و بدون محدودیت شکل S، هر بازه احتمال را با واقعیت تراز می‌کند.</td><td>وقتی داده کافی داریم (مثل چند هزار رکورد پروژه ما).</td></tr>
+    </table>
+    <p><strong>چطور بدون تقلب آموزشش دادیم؟</strong> ما کالیبراتور را روی پیش‌بینی‌های <code>Out-of-Fold (GroupKFold)</code> خود داده آموزش یاد گرفتیم، نه روی داده تست! تا ارزیابی روی رویدادهای آینده کاملاً پاک بماند.</p>
+  </div>
+
+  <div class="card">
+    <h2>۴. معیارهای Brier Score و ECE یعنی چی؟</h2>
+    <ul>
+      <li><strong><code>Brier Score</code> (میانگین مربع خطای احتمال):</strong> بین ۰ تا ۱ است (هر چه <strong>کمتر</strong> بهتر). اگر مدل بگوید ۰.۸۰ و فرد بیاید (`1`)، خطا برابر `(0.8 - 1)^2 = 0.04` می‌شود. هم دقت ترتیب و هم کالیبراسیون را می‌سنجد.</li>
+      <li><strong><code>ECE</code> (Expected Calibration Error):</strong> احتمال‌ها را در ۱۰ سطل (۰-۱۰٪، ۱۰-۲۰٪، ...) می‌ریزد و میانگین اختلاف بین «احتمال گفته‌شده» و «درصد حضور واقعی» در هر سطل را حساب می‌کند. <strong>هر چه به صفر نزدیک‌تر، عالی‌تر.</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>۵. ربط مستقیم به پروژه خودمان (نتایج واقعی ما)</h2>
+    <div class="ok">
+      در پروژه ما، کالیبراسیون <strong>Isotonic</strong> در هر دو دیتاست برنده شد و خطای کالیبراسیون را به زیر ۳ درصد رساند:
+      <ul>
+        <li>در ۳۰ رویداد آموزشی دیده‌نشده: <code>Brier = 0.1895</code> و <strong><code>ECE = 0.0245</code></strong> (یعنی خطای میانگین احتمال فقط ۲.۴۵٪!).</li>
+        <li>در ۳۴۴ جلسه واقعی پزشکی: <code>Brier = 0.1369</code> و <strong><code>ECE = 0.0259</code></strong> (خطای ۲.۵۹٪!).</li>
+      </ul>
+      به لطف همین کالیبراسیون دقیق بود که وقتی احتمال‌های تک‌نفره را جمع زدیم، برآورد تعداد کل حاضران در بنچمارک واقعی فقط حدود <strong>۳.۲ نفر</strong> خطا داشت!
+    </div>
+  </div>
+</div>
+</body>
+</html>

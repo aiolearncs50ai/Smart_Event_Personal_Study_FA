@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درس ۲: تفسیرپذیری مدل و SHAP به زبان ساده</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f1f5f9; color: #0f172a; font-family: Tahoma, Vazirmatn, Arial, sans-serif; line-height: 1.9; overflow-x: hidden; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 48px; }
+  .nav { margin-bottom: 14px; font-size: 13px; }
+  .nav a { color: #2563eb; text-decoration: none; font-weight: 700; }
+  .hero { background: linear-gradient(135deg, #0f172a, #065f46); color: #fff; padding: 22px 26px; border-radius: 14px; margin-bottom: 18px; }
+  .hero h1 { margin: 0; font-size: 21px; }
+  .hero p { margin: 6px 0 0; color: #cbd5e1; font-size: 13.5px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  h2 { color: #065f46; margin: 0 0 10px; font-size: 17px; border-bottom: 2px solid #ecfdf5; padding-bottom: 6px; }
+  .box { background: #ecfdf5; border-inline-start: 4px solid #059669; padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .warn { background: #fffbeb; border-inline-start: 4px solid #d97706; padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; direction: ltr; display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+  .bar-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 8px 0; font-size: 13px; }
+  .bar-lbl { width: 210px; max-width: 100%; flex-shrink: 0; font-weight: 600; }
+  .bar-pos { height: 18px; background: #10b981; border-radius: 4px; max-width: 60vw; }
+  .bar-neg { height: 18px; background: #ef4444; border-radius: 4px; max-width: 60vw; }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 12px 36px; }
+    .hero { padding: 18px 16px; }
+    .hero h1 { font-size: 18px; line-height: 1.5; }
+    .card { padding: 15px 14px; }
+    h2 { font-size: 15.5px; }
+    body { font-size: 14px; line-height: 1.85; }
+    .bar-lbl { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a href="index.html">← بازگشت به فهرست آموزش‌ها</a></div>
+  <div class="hero">
+    <h1>درس ۲: تفسیرپذیری مدل و SHAP به زبان ساده</h1>
+    <p>چطور بفهمیم مدل هوش مصنوعی «چرا» به یک فرد احتمال حضور بالا یا پایین داده است؟</p>
+  </div>
+
+  <div class="card">
+    <h2>۱. مشکل جعبه سیاه (Black Box) چیست؟</h2>
+    <p>فرض کن سیستم به مدیر آموزش می‌گوید: <em>«رضا فقط ۳۲٪ احتمال دارد سر کارگاه بیاید، ولی سارا ۸۸٪ احتمال دارد.»</em></p>
+    <p>اولین سوال مدیر یا داور این است: <strong>«چرا؟!»</strong> اگر نتوانیم دلیل را بگوییم، مدیر نمی‌تواند اعتماد کند یا تصمیم بگیرد که آیا پیامک یادآور مشکل را حل می‌کند یا نه.</p>
+  </div>
+
+  <div class="card">
+    <h2>۲. SHAP چیست؟ (تشبیه تقسیم جایزه بین بازیکنان یک تیم)</h2>
+    <p>نام <strong>SHAP</strong> از نظریه بازی‌ها (Shapley Values) می‌آید. تصورش خیلی ساده است:</p>
+    <div class="box">
+      فرض کن کل تیمِ ویژگی‌ها با هم بازی کرده‌اند و احتمال پایه (میانگین کل مردم مثلاً <strong>۶۴٪</strong>) را رسانده‌اند به <strong>۸۲٪</strong> (یعنی ۱۸٪+ تغییر).
+      <br><strong>SHAP مثل یک داور منصف است</strong> که این ۱۸٪+ تغییر را عادلانه بین تک‌تک ویژگی‌ها تقسیم می‌کند: هر ویژگی با حضور و نبودش چقدر به تیم کمک کرده یا ضرر زده است!
+    </div>
+    <p><strong>مثال فرضی برای یک شرکت‌کننده در کارگاه پایتون:</strong></p>
+    <div class="bar-row"><span class="bar-lbl">پایه میانگین همه رویدادها:</span><strong>64%</strong></div>
+    <div class="bar-row"><span class="bar-lbl">دعوت‌نامه تقویم Accepted:</span><div class="bar-pos" style="width:140px;"></div><span>+14%</span></div>
+    <div class="bar-row"><span class="bar-lbl">بلیت پولی خریده (is_paid=1):</span><div class="bar-pos" style="width:90px;"></div><span>+9%</span></div>
+    <div class="bar-row"><span class="bar-lbl">سابقه قبلی ضعیف (۲۰٪):</span><div class="bar-neg" style="width:110px;"></div><span>-11%</span></div>
+    <div class="bar-row"><span class="bar-lbl">ثبت‌نام ۴۰ روز قبل (خیلی زود):</span><div class="bar-neg" style="width:50px;"></div><span>-5%</span></div>
+    <div class="bar-row"><span class="bar-lbl">جمع نهایی برای این فرد:</span><strong>71% (Attend)</strong></div>
+  </div>
+
+  <div class="card">
+    <h2>۳. دو نوع تفسیر در پروژه ما: سراسری (Global) در برابر فردی (Local)</h2>
+    <ul>
+      <li><strong>تفسیر سراسری (نمودار <code>shap_summary.png</code> در گزارش ما):</strong> میانگین قدرمطلق اثر هر ویژگی روی کل داده‌های تست را نشان می‌دهد تا بفهمیم در کل سازمان <em>مهم‌ترین عوامل حضور</em> کدام‌ها هستند.</li>
+      <li><strong>تفسیر فردی (Local):</strong> توضیح می‌دهد برای همین یک ثبت‌نامِ خاص، کدام ویژگی‌ها احتمال را بالا و کدام‌ها پایین کشیده‌اند.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>۴. ربط مستقیم به پروژه ما + یک تله مهم تحلیلی!</h2>
+    <p>در پروژه خودمان، افزودن ویژگی‌های <code>calendar_invite_status</code> و <code>reminder_open_rate</code> به جای یک پرچم ساده <code>0/1</code>، دقت <code>ROC-AUC</code> را از <code>0.711</code> به <strong><code>0.757</code></strong> رساند — چون SHAP و مدل دقیقاً یاد گرفتند که «تایید تقویم» و «باز کردن ایمیل یادآور» از قوی‌ترین نشانه‌های تعهد فرد هستند.</p>
+    <div class="warn">
+      <strong>هشدار طلایی برای ارائه (تله علیتی SMS در دیتاست پزشکی):</strong>
+      در دیتاست واقعی <code>medical_noshow.csv</code>، به ظاهر کسانی که پیامک گرفته بودند بیشتر غیبت داشتند (۲۷.۶٪ در برابر ۱۶.۷٪)! یک فرد بی‌تجربه ممکن است از نمودار اهمیت ویژگی نتیجه بگیرد «پس پیامک ندهیم چون غیبت را زیاد می‌کند!»
+      <br>اما تحلیل ما ثابت کرد دلیلش <strong>سوگیری انتخاب (Selection Bias)</strong> است: به مراجعه‌کنندگان همان‌روز (که ۹۵.۴٪ می‌آیند) اصلاً پیامک فرستاده نمی‌شود! پس SHAP همبستگی پیش‌بینی را نشان می‌دهد، نه الزاماً علیت مداخله را — گفتن این نکته جلوی داورها امتیاز علمی فوق‌العاده‌ای دارد.
+    </div>
+  </div>
+</div>
+</body>
+</html>

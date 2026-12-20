@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Event Intelligence — Updated Presentation Pack (EN + FA)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: #f1f5f9; color: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15.5px; line-height: 1.75; overflow-x: hidden;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 14px 60px; }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 14px; font-size: 13.5px;
+  }
+  .nav { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .nav a { color: #2563eb; text-decoration: none; font-weight: 700; }
+  .print-btn, .copy-btn {
+    border: 1px solid #1e3a8a; background: #1e3a8a; color: #fff;
+    border-radius: 9px; padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .print-btn:hover, .copy-btn:hover { background: #1d4ed8; }
+  .hero {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff;
+    padding: 24px 26px; border-radius: 16px; margin-bottom: 18px;
+    box-shadow: 0 8px 22px rgba(15,23,42,0.14);
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.35; }
+  .hero p { margin: 0; color: #cbd5e1; font-size: 13.8px; }
+  .fa-box {
+    direction: rtl; text-align: right;
+    font-family: Tahoma, "Vazirmatn", "Segoe UI", Arial, sans-serif;
+    background: #fff; border: 1px solid #cbd5e1; border-right: 5px solid #0284c7;
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+  }
+  .fa-lock {
+    background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 700; margin-bottom: 14px;
+  }
+  .fa-box h2 { margin: 0 0 10px; font-size: 18px; color: #0f172a; }
+  .fa-box h3 { margin: 16px 0 8px; font-size: 15px; color: #0369a1; }
+  .fa-box p, .fa-box li { font-size: 14px; line-height: 1.9; color: #1e293b; }
+  .fa-box ol, .fa-box ul { margin: 6px 0 10px; padding-right: 22px; }
+  .fa-box a { color: #2563eb; word-break: break-all; }
+  .checklist { list-style: none; padding-right: 4px !important; }
+  .checklist li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+  .checklist input { margin-top: 7px; accent-color: #2563eb; width: 16px; height: 16px; flex: 0 0 auto; }
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(15,23,42,0.03);
+  }
+  .part-head {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .head-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .time {
+    background: #dbeafe; color: #1e40af; font-weight: 800; font-size: 12px;
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .slide-tag {
+    background: #f1f5f9; color: #334155; font-weight: 700; font-size: 12px;
+    padding: 3px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+  }
+  .listen-btn {
+    border: 1px solid #bfdbfe; background: #eff6ff; color: #2563eb;
+    border-radius: 9px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    flex: 0 0 auto;
+  }
+  .listen-btn.playing {
+    background: #fef2f2; border-color: #fecaca; color: #dc2626;
+  }
+  h2.section-title { margin: 0; font-size: 18px; color: #0f172a; }
+  .cue {
+    background: #fffbeb; border-left: 4px solid #d97706; color: #78350f;
+    padding: 9px 13px; border-radius: 8px; font-size: 13.5px; font-weight: 600; margin: 12px 0;
+  }
+  .pair {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px;
+    align-items: stretch; margin-bottom: 12px;
+    border: 1px solid #e2e8f0; border-radius: 11px; overflow: hidden;
+  }
+  .en-col {
+    padding: 13px 15px; background: #ffffff; color: #0f172a;
+    direction: ltr; text-align: left; font-size: 15px; line-height: 1.75;
+  }
+  .fa-col {
+    padding: 12px 14px; background: #f8fafc; border-right: 1px solid #e2e8f0;
+    direction: rtl; text-align: right;
+    font-family: Tahoma, "Vazirmatn", "Segoe UI", Arial, sans-serif;
+    font-size: 13.3px; line-height: 1.85; color: #1e293b;
+  }
+  .fa-tr { margin-bottom: 7px; }
+  .fa-tr strong { color: #0f172a; }
+  .fa-note {
+    background: #ecfdf5; border-right: 3px solid #059669;
+    color: #065f46; padding: 6px 10px; border-radius: 6px; font-size: 12.6px; line-height: 1.8;
+  }
+  .qa-card {
+    border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 12px; overflow: hidden;
+  }
+  .qa-head {
+    background: #f8fafc; padding: 10px 14px; border-bottom: 1px solid #e2e8f0;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .qa-head strong { color: #1e3a8a; font-size: 14.8px; }
+  .qa-grid { display: grid; grid-template-columns: 1.05fr 1fr; }
+  .prompt-box {
+    background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 16px 18px;
+    font-family: Consolas, "Courier New", monospace; font-size: 13px; line-height: 1.65;
+    white-space: pre-wrap; overflow-x: auto; margin-top: 10px;
+  }
+  code {
+    background: #f1f5f9; color: #312e81; padding: 1px 6px; border-radius: 5px;
+    font-size: 12.8px; direction: ltr; display: inline-block;
+  }
+  .fa-col code { background: #e2e8f0; color: #1e293b; font-size: 12px; }
+  .subtitle-note { font-size: 13px; color: #475569; margin: 0 0 12px; }
+  .col-labels {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em;
+    color: #64748b; text-transform: uppercase; margin: 4px 0 8px; padding: 0 4px;
+  }
+  .col-labels .fa-label { text-align: right; font-family: Tahoma, Arial, sans-serif; direction: rtl; letter-spacing: 0; font-size: 12px; }
+  @media (max-width: 820px) {
+    .pair, .qa-grid { grid-template-columns: 1fr; }
+    .fa-col { border-right: none; border-top: 1px solid #e2e8f0; }
+    .col-labels { display: none; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 12px 10px 44px; }
+    .hero { padding: 18px 16px; }
+    .hero h1 { font-size: 18.5px; }
+    .card, .fa-box { padding: 15px 14px; }
+    .en-col { font-size: 14.5px; padding: 12px; }
+    .fa-col { font-size: 13px; padding: 11px 12px; }
+    .print-btn, .copy-btn { width: 100%; }
+  }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff; font-size: 12.5px; }
+    .wrap { max-width: 100%; padding: 0; }
+    .hero { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .pair, .qa-card { break-inside: avoid; box-shadow: none; }
+    .pair, .qa-grid { grid-template-columns: 1fr; }
+    .fa-col { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar no-print">
+    <div class="nav">
+      <a href="index.html">← Back to Guides</a>
+      <a href="presentation_dictionary_fa.html">دیکشنری تلفظ کلمات ←</a>
+      <a href="presenter_master_guide_fa.html">راهنمای جامع ارائه ←</a>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF (English only)</button>
+  </div>
+
+  <header class="hero">
+    <h1>Smart Event Intelligence — Presentation Pack</h1>
+    <p>iWISE AI &amp; Web Programming Challenge, Challenge 20 · Updated 8-Minute Speaker Script, Bilingual Translation &amp; Notes, Judge Q&amp;A &amp; Slide-Building Prompt</p>
+  </header>
+
+  <!-- SCREEN-ONLY PERSIAN PREP SECTION -->
+  <section class="fa-box no-print">
+    <div class="fa-lock">🔒 این بخش فقط روی صفحه نمایش داده می‌شود و در خروجی چاپ نخواهد بود. (نسخه به‌روز: مسیر دمو روی <strong>Tab 1</strong> و <strong>Tab 4</strong> طبق اسم واقعی تب‌های <code>dashboard.html</code> تأیید شده است.)</div>
+    <h2>۱. دستور تست و دمو (نسخه به‌روز)</h2>
+    <p><strong>نکته مهم:</strong> اسم تب‌ها و عددهای زیر با <code>reports/dashboard.html</code> واقعی مقایسه و تأیید شده‌اند. قبل از تمرین یک‌بار داشبورد را باز کن؛ اگر عدد روی صفحه کمی با متن فرق داشت، همان عددی را بخوان که روی صفحه می‌بینی.</p>
+
+    <h3>الف) سه راه باز کردن داشبورد (از بهترین به پشتیبان)</h3>
+    <ol>
+      <li><strong>آنلاین (GitHub Pages):</strong> <a href="https://aiolearncs50ai.github.io/smart-event-intelligence/reports/dashboard.html" target="_blank" rel="noopener">https://aiolearncs50ai.github.io/smart-event-intelligence/reports/dashboard.html</a></li>
+      <li><strong>آفلاین (بدون اینترنت):</strong> فایل <code>reports/dashboard.html</code> را روی کامپیوتر دابل‌کلیک کن تا در مرورگر باز شود.</li>
+      <li><strong>با سرور محلی و REST API:</strong> داخل پوشه اصلی پروژه (<code>iwis project</code>) دستور <code>.\.venv\Scripts\python.exe -m smart_event.cli serve --port 8000</code> را بزن (یا بعد از فعال‌سازی <code>.venv</code> دستور <code>python -m smart_event.cli serve --port 8000</code>) و سپس <code>http://127.0.0.1:8000</code> را باز کن.</li>
+    </ol>
+
+    <h3>ب) مراحل دمو به ترتیب (۳:۳۰ تا ۶:۳۰)</h3>
+    <ol>
+      <li><strong>Evaluation Track:</strong> گزینه <code>Educational Events (Simulated) — Unseen Future Events</code> را انتخاب کن. سپس در <strong>Tab 1 (<code>Capacity Simulator</code>)</strong> رویداد <code>EVT-121</code> را انتخاب کن. روی صفحه باید ببینی: <strong>۱۵۲</strong> صندلی، <strong>۱۹۰</strong> ثبت‌نام (۱۵۲ تأییدشده و ۳۸ لیست انتظار)، پیش‌بینی <strong>۱۴۰.۲</strong> نفر، بازه ۸۰٪ بین <strong>۱۲۳</strong> تا <strong>۱۵۸</strong>، پیشنهاد دعوت <strong>۱۹</strong> نفر از لیست انتظار، پذیرایی <strong>۱۴۷</strong> و حضور واقعی <strong>۱۴۳</strong>. هزینه هر صندلی (<code>Cost per seat</code>) را عوض کن و بودجه زنده را نشان بده.</li>
+      <li><strong>Tab 4 (<code>Live Tester &amp; CSV Upload</code>):</strong> ابتدا <code>Calendar Invite Status</code> را روی <code>Accepted</code> بگذار (انتظار: حدود <strong>۸۹.۹٪</strong>، گروه <code>Committed</code>). بعد روی <code>Declined</code> بگذار (انتظار: حدود <strong>۵۶.۵٪</strong>، گروه <code>Persuadable</code>). نشان بده <code>Calendar: declined</code> بزرگ‌ترین نوار قرمز می‌شود.</li>
+      <li><strong>همان Tab 4:</strong> پایین‌تر اسکرول کن و روی <code>Run Demo on EVT-121</code> بزن. ۱۹۰ ثبت‌نام یک‌جا امتیاز می‌گیرند (توجه: خروجی استنتاج بدون تاریخچه خام روی <code>sample_upcoming_event.csv</code> ممکن است حدود <code>140.5</code> و <code>18</code> نفر پیشنهاد دهد؛ اگر پرسیدند، بگو تفاوت ناچیز ناشی از تقریب تاریخچه تجمیع‌شده است). سپس <code>Download Action Playbook</code> را بزن.</li>
+    </ol>
+
+    <h3>ج) چک‌لیست قبل از ارائه</h3>
+    <ul class="checklist">
+      <li><input type="checkbox"><span>هر سه راه باز کردن داشبورد را امتحان کن.</span></li>
+      <li><input type="checkbox"><span>مسیر Evaluation Track و Tab 1 و Tab 4 را کامل بزن و عددها را مقایسه کن.</span></li>
+      <li><input type="checkbox"><span>مطمئن شو CI روی GitHub سبز است (<code>8 out of 8 tests pass</code>).</span></li>
+      <li><input type="checkbox"><span>در ترمینال داخل <code>iwis project</code> تست <code>.\.venv\Scripts\python.exe -m pytest tests/ -v</code> را اجرا کن.</span></li>
+      <li><input type="checkbox"><span>یک ویدیوی بک‌آپ ۲ تا ۳ دقیقه‌ای ضبط کن.</span></li>
+      <li><input type="checkbox"><span>اسکرین‌شات از مراحل دمو آماده داشته باش.</span></li>
+      <li><input type="checkbox"><span>تمرین با تایمر (هدف: <strong>۸ دقیقه</strong>، حداکثر ۸:۳۰).</span></li>
+    </ul>
+
+    <h3>د) اگر وسط ارائه چیزی خراب شد</h3>
+    <ul>
+      <li><strong>داشبورد آنلاین باز نشد:</strong> فایل آفلاین <code>reports/dashboard.html</code> را باز کن.</li>
+      <li><strong>Run Demo کار نکرد:</strong> بگو: <code>Locally it calls our Python API, and online it runs inside the browser</code> و ویدیوی بک‌آپ را نشان بده.</li>
+      <li><strong>عدد روی صفحه با متن فرق داشت:</strong> همان عدد روی صفحه را بخوان و بگو: <code>The exact value can change slightly between runs.</code></li>
+    </ul>
+  </section>
+
+  <!-- PART 1 -->
+  <section class="card">
+    <div class="part-head">
+      <div class="head-left">
+        <span class="time">0:00 – 2:00</span>
+        <span class="slide-tag">Slide 1 → Slide 2</span>
+        <h2 class="section-title">Part 1 — Problem and Datasets</h2>
+      </div>
+      <button type="button" class="listen-btn no-print" data-target="sec1">🔊 Listen</button>
+    </div>
+    <p class="subtitle-note no-print">ستون چپ: دقیقاً جمله‌هایی که به انگلیسی می‌گویی · ستون راست: ترجمه روان فارسی + توضیح ساده و نکته ارائه</p>
+    <div class="col-labels no-print">
+      <span>English Script (Read Aloud)</span>
+      <span class="fa-label">ترجمه فارسی و توضیح نکته</span>
+    </div>
+
+    <div id="sec1">
+      <div class="pair">
+        <div class="en-col">Hello everyone. Thank you for your time.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> سلام به همگی. ممنون از وقتی که گذاشتید.</div>
+          <div class="fa-note">💡 آرام، واضح و با لبخند شروع کن. یک مکث کوتاه (۱ ثانیه) بعد از این جمله کمک می‌کند داوران تمرکز کنند.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">When 150 people register for a workshop, they do not all come. If we guess too high, we waste food, money, and seats. If we guess too low, the room gets too full, and we miss the chance to invite people from the waitlist.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> وقتی ۱۵۰ نفر برای یک کارگاه ثبت‌نام می‌کنند، همه نمی‌آیند. اگر عدد را زیاد حدس بزنیم، غذا، پول و صندلی هدر می‌رود. اگر کم حدس بزنیم، سالن بیش از حد شلوغ می‌شود و فرصت دعوت از افراد لیست انتظار را از دست می‌دهیم.</div>
+          <div class="fa-note">💡 این «قلاب» (Hook) ارائه است: نشان می‌دهد چرا پیش‌بینی فقط یک عدد ساده نیست، بلکه دو طرفِ ضرر نامتقارن دارد (هدر رفتن هزینه در برابر شلوغ شدن سالن).</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">For Challenge 20, we built Smart Event Intelligence. Before an event starts, our system gives four things: the chance that each person will come, an Attend or Not Attend label, the expected total number of people, and clear advice for capacity and the waitlist.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> برای چالش ۲۰، سیستم <em>Smart Event Intelligence</em> را ساختیم. قبل از شروع رویداد، سیستم چهار خروجی می‌دهد: احتمال آمدن هر فرد، برچسب حضور یا عدم حضور، تعداد کل مورد انتظار، و توصیه شفاف برای ظرفیت و لیست انتظار.</div>
+          <div class="fa-note">💡 دقیقاً ۴ خواسته‌ی اصلی صورت مسئله چالش ۲۰ را همین‌جا تیک می‌زنی تا داور بفهمد کل پروژه دقیقاً هم‌راستای مسئله است.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">There is no official dataset for this challenge, so we used two datasets. They are different, and each has a clear job.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> برای این چالش دیتاست رسمی وجود ندارد، بنابراین از دو دیتاست استفاده کردیم. این دو با هم فرق دارند و هر کدام کار مشخصی انجام می‌دهند.</div>
+          <div class="fa-note">💡 صداقت درباره نبود دیتاست رسمی و شفاف‌سازی نقش دو دیتاست از همان دقیقه اول اعتماد داوران را بالا می‌برد (مطابق قوانین صداقت مسابقه).</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">The first is simulated: 14,075 registrations and 150 events. It has room capacity, waitlists, ticket price, calendar invites, and email opens. We use it to test our full capacity advice.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> اولی شبیه‌سازی‌شده است: ۱۴,۰۷۵ ثبت‌نام و ۱۵۰ رویداد. این داده ظرفیت سالن، لیست انتظار، قیمت بلیت، دعوت تقویم و باز کردن ایمیل را دارد. از آن برای آزمایش کامل پیشنهاد ظرفیت استفاده می‌کنیم.</div>
+          <div class="fa-note">💡 روی کلمه <code>simulated</code> تأکید ملایم کن تا هیچ ابهامی درباره واقعی نبودن دیتای آموزشی باقی نماند.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">The second is real: the Kaggle Medical Appointment dataset, with 110,527 real visits. It shows real human behavior, but it has no room capacity, no waitlist, and no calendar or email data. We use it to prove that our predictions are accurate on real people.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> دومی واقعی است: دیتاست نوبت‌های پزشکی Kaggle با ۱۱۰,۵۲۷ مراجعه واقعی. این داده رفتار واقعی انسان‌ها را نشان می‌دهد، اما ظرفیت اتاق، لیست انتظار و داده تقویم یا ایمیل ندارد. از آن برای اثبات دقت پیش‌بینی روی افراد واقعی استفاده می‌کنیم.</div>
+          <div class="fa-note">💡 نکته پشت صحنه: در این دیتاست چون ظرفیت واقعی نداریم، در کد ظرفیت هر جلسه را ۹۰٪ تعداد ثبت‌نام‌ها فرض کرده‌ایم (<code>adapters.py</code>). این موضوع را اگر پرسیدند در سوال ۵ توضیح می‌دهی.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">In the real data, about a third of visits are same-day walk-ins, and almost all of them come. So we added a track called Advance-Only. It checks only bookings made at least one day before.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> در داده واقعی، حدود یک‌سوم مراجعه‌ها ثبت‌نام همان روز (حضوری) هستند و تقریباً همه آن‌ها می‌آیند. بنابراین یک مسیر اضافه به نام <em>Advance-Only</em> گذاشتیم که فقط نوبت‌های ثبت‌شده از حداقل یک روز قبل را بررسی می‌کند.</div>
+          <div class="fa-note">💡 عدد دقیق پشت صحنه: ۳۴.۹٪ نوبت‌های پزشکی همان‌روزه هستند و نرخ حضورشان ۹۵.۴٪ است. گذاشتن مسیر <code>Advance-Only</code> نشان می‌دهد تو فقط مدل نزده‌ای، بلکه داده را عمیق تحلیل کرده‌ای تا سوگیری (bias) را جدا کنی.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 2 -->
+  <section class="card">
+    <div class="part-head">
+      <div class="head-left">
+        <span class="time">2:00 – 3:30</span>
+        <span class="slide-tag">Slide 3 → Slide 4 → Slide 5</span>
+        <h2 class="section-title">Part 2 — How the Model Works</h2>
+      </div>
+      <button type="button" class="listen-btn no-print" data-target="sec2">🔊 Listen</button>
+    </div>
+    <div class="col-labels no-print">
+      <span>English Script (Read Aloud)</span>
+      <span class="fa-label">ترجمه فارسی و توضیح نکته</span>
+    </div>
+
+    <div id="sec2">
+      <div class="pair">
+        <div class="en-col">Our system has three main ideas.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> سیستم ما سه ایده اصلی دارد.</div>
+          <div class="fa-note">💡 یک نشانه کوتاه (signpost) تا داوران ذهنشان را روی ۳ محور اصلی قفل کنند: جلوگیری از نشت داده، احتمال کالیبره‌شده، برنامه‌ریزی ظرفیت.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">First, no data leakage. We calculate a person’s history only from earlier events, never from the future. An automatic pytest test checks this by changing future answers and confirming that past features do not change.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> اول، نبود نشت داده. سابقه هر فرد را فقط از رویدادهای قبلی حساب می‌کنیم، هرگز از آینده. یک تست خودکار در <code>pytest</code> جواب‌های آینده را عوض می‌کند و مطمئن می‌شود ویژگی‌های گذشته تغییر نمی‌کنند.</div>
+          <div class="fa-note">💡 نشت داده (<code>data leakage</code>) یعنی اطلاعات آینده یواشکی وارد آموزش شود و دقت ظاهراً الکی بالا برود. این تست خودکار (<code>test_causal_history_zero_future_leakage</code>) یکی از قوی‌ترین نقاط مهندسی توست.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">Second, calibrated probabilities. We compared five models and ranked them by calibrated Brier score. Logistic Regression with isotonic calibration was best on all four tracks, although the differences between models were small. We chose it because it is simple and explainable. Its ROC-AUC is about 0.76 on simulated events and 0.73 on real data.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> دوم، احتمالات کالیبره‌شده. پنج مدل را مقایسه کردیم و بر اساس امتیاز Brier کالیبره‌شده رتبه‌بندی کردیم. رگرسیون لجستیک با کالیبراسیون Isotonic در هر چهار مسیر بهترین بود، هرچند اختلاف بین مدل‌ها کم بود. آن را انتخاب کردیم چون ساده و قابل توضیح است. مقدار ROC-AUC آن روی رویدادهای شبیه‌سازی‌شده حدود ۰.۷۶ و روی داده واقعی ۰.۷۳ است.</div>
+          <div class="fa-note">💡 کالیبره یعنی اگر مدل گفت احتمال آمدن ۷۰٪ است، واقعاً حدود ۷۰ از ۱۰۰ نفر بیایند. امتیاز <code>Brier</code> هم دقت احتمال را می‌سنجد (هرچه کمتر، بهتر). اعداد دقیق: <code>0.757</code> آموزشی و <code>0.726</code> پزشکی؛ در کد ۵ مدل (<code>LR, XGBoost, RF, LightGBM, HistGBM</code>) واقعاً بر اساس <code>val_brier_cal</code> مرتب می‌شوند.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">A quick note about F1-score. In the real data, about 80% of people come. A lazy model that says “everyone comes” gets an F1 of 0.898, but it learns nothing: its Balanced Accuracy is only 0.500. So we tune for Balanced Accuracy. Our model gets 0.672. Our F1 is lower on purpose, because the model really separates people who come from people who do not.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> یک نکته کوتاه درباره امتیاز F1. در داده واقعی حدود ۸۰٪ افراد می‌آیند. یک مدل تنبل که بگوید «همه می‌آیند» F1 برابر ۰.۸۹۸ می‌گیرد، ولی هیچ چیزی یاد نگرفته: دقت متوازن (Balanced Accuracy) آن فقط ۰.۵۰۰ است. پس ما مدل را روی Balanced Accuracy تنظیم می‌کنیم. مدل ما ۰.۶۷۲ می‌گیرد. F1 ما عمداً پایین‌تر است، چون مدل واقعاً کسانی را که می‌آیند از کسانی که نمی‌آیند جدا می‌کند.</div>
+          <div class="fa-note">💡 این جمله سپر دفاعی تو در برابر سوال داور درباره F1 پایین‌تر پزشکی (<code>0.583</code> در برابر <code>0.898</code>) است! چون قبل از اینکه داور بپرسد، خودت با منطق شفاف جوابش را داده‌ای.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">Third, capacity planning. We do not just count labels. We add the calibrated probabilities using the Poisson-Binomial distribution, and we add a noise factor for things like bad weather. Compared fairly with a fixed historical average, our system cuts cost by about 41% on simulated events and 35% on real data.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> سوم، برنامه‌ریزی ظرفیت. فقط برچسب‌های بله/خیر را نمی‌شماریم. احتمالات کالیبره‌شده را با توزیع Poisson-Binomial جمع می‌بندیم و یک ضریب نویز هم برای اتفاقاتی مثل هوای بد اضافه می‌کنیم. در مقایسه منصفانه با یک میانگین تاریخی ثابت، سیستم ما هزینه را روی رویدادهای شبیه‌سازی‌شده حدود ۴۱٪ و روی داده واقعی ۳۵٪ کم می‌کند.</div>
+          <div class="fa-note">💡 اعداد دقیق: <strong>۴۰.۹٪</strong> صرفه‌جویی آموزشی (<code>12.62</code> در برابر <code>21.37</code>) و <strong>۳۵.۰٪</strong> صرفه‌جویی پزشکی (<code>4.82</code> در برابر <code>7.41</code>). مقایسه با «میانگین ثابت تاریخی» خیلی منصفانه‌تر از مقایسه با «فرض همه می‌آیند» است.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 3 -->
+  <section class="card">
+    <div class="part-head">
+      <div class="head-left">
+        <span class="time">3:30 – 6:30</span>
+        <span class="slide-tag">Slide 6 → open dashboard.html</span>
+        <h2 class="section-title">Part 3 — Live Demo on <code>EVT-121</code></h2>
+      </div>
+      <button type="button" class="listen-btn no-print" data-target="sec3">🔊 Listen</button>
+    </div>
+    <div class="col-labels no-print">
+      <span>English Script &amp; Demo Cues</span>
+      <span class="fa-label">ترجمه فارسی و توضیح نکته</span>
+    </div>
+
+    <div id="sec3">
+      <div class="cue">▶ ACTION: Evaluation Track → "Educational Events (Simulated) — Unseen Future Events". Then Tab 1 (Capacity Simulator) → select EVT-121.</div>
+
+      <div class="pair">
+        <div class="en-col">This is our dashboard. I start with the simulated educational track, because it has real capacity and waitlists. This is EVT-121, a webinar with 152 seats. 190 people registered: 152 confirmed and 38 on the waitlist.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> این داشبورد ماست. با مسیر شبیه‌سازی‌شده آموزشی شروع می‌کنم، چون ظرفیت و لیست انتظار واقعی دارد. این <code>EVT-121</code> است، یک وبینار با ۱۵۲ صندلی. ۱۹۰ نفر ثبت‌نام کرده‌اند: ۱۵۲ نفر تأییدشده و ۳۸ نفر در لیست انتظار.</div>
+          <div class="fa-note">💡 مهم‌ترین بخش امتیاز وب و دمو زنده همین ۳ دقیقه است. آرام موس را حرکت بده و روی عددهایی که می‌خوانی مکث کن تا داور فرصت دیدنشان را داشته باشد.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">Our model predicts 140.2 attendees, with an 80% range from 123 to 158. So it recommends inviting 19 people from the waitlist and preparing 147 catering units. In reality, 143 people came. We can also change the seat cost and see the budget change live.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> مدل ما ۱۴۰.۲ شرکت‌کننده را پیش‌بینی می‌کند، با بازه ۸۰٪ از ۱۲۳ تا ۱۵۸ نفر. پس پیشنهاد می‌دهد ۱۹ نفر از لیست انتظار دعوت شوند و ۱۴۷ واحد پذیرایی آماده شود. در واقعیت ۱۴۳ نفر آمدند. همچنین می‌توانیم هزینه هر صندلی را تغییر دهیم و تغییر بودجه را زنده ببینیم.</div>
+          <div class="fa-note">💡 خطای پیش‌بینی کمتر از ۳ نفر است (<code>143 - 140.17 = 2.83</code>)! هنگام گفتن جمله آخر، عدد <code>Cost per seat</code> را از ۱۵ به ۲۵ تغییر بده تا داور واکنش زنده را ببیند.</div>
+        </div>
+      </div>
+
+      <div class="cue">▶ ACTION: Tab 4 (Live Tester &amp; CSV Upload) → Calendar Invite Status = Accepted, then Declined.</div>
+
+      <div class="pair">
+        <div class="en-col">Now let’s test one person. With the calendar invite Accepted, the chance of attending is 89.9%. This person is in the Committed group.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> حالا بیایید یک نفر را امتحان کنیم. وقتی دعوت تقویم <em>Accepted</em> (پذیرفته‌شده) باشد، احتمال حضور ۸۹.۹٪ است. این فرد در گروه <em>Committed</em> (متعهد) قرار می‌گیرد.</div>
+          <div class="fa-note">💡 گروه <code>Committed</code> یعنی احتمال ≥ ۷۵٪؛ این افراد نیازی به یادآور اضافه ندارند.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">The chart shows the top reasons: green pushes the chance up, red pushes it down.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> این نمودار مهم‌ترین دلیل‌ها را نشان می‌دهد: رنگ سبز احتمال را بالا می‌برد، رنگ قرمز پایین می‌آورد.</div>
+          <div class="fa-note">💡 این همان «تفسیرپذیری محلی زنده» (Local Explainability) است که از وزن‌های واقعی مدل رگرسیون لجستیک داخل مرورگر حساب می‌شود.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">Now I change the invite to Declined. The chance drops to 56.5%. This person moves to the Persuadable group, so we should send a reminder. And “Calendar: declined” becomes the biggest red bar.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> حالا دعوت را روی <em>Declined</em> (ردشده) می‌گذارم. احتمال به ۵۶.۵٪ می‌رسد. این فرد به گروه <em>Persuadable</em> (قابل ترغیب) منتقل می‌شود، پس باید یادآور بفرستیم. و عبارت <em>Calendar: declined</em> بزرگ‌ترین نوار قرمز می‌شود.</div>
+          <div class="fa-note">💡 گروه <code>Persuadable</code> یعنی احتمال بین ۴۰٪ تا ۷۵٪. این لحظه «واو!» دمو است چون تغییر ورودی ← تغییر احتمال ← تغییر گروه اقدام ← تغییر نمودار دلیل را یک‌جا نشان می‌دهد.</div>
+        </div>
+      </div>
+
+      <div class="cue">▶ ACTION: Same Tab 4, scroll down → click "Run Demo on EVT-121" → "Download Action Playbook".</div>
+
+      <div class="pair">
+        <div class="en-col">Finally, one click scores all 190 registrations. We get an action playbook: who to invite from the waitlist, and who needs a reminder. We can download it as a CSV. Locally, it uses our Python REST API. On GitHub Pages, it runs offline inside the browser.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> در نهایت، یک کلیک به تمام ۱۹۰ ثبت‌نام امتیاز می‌دهد. یک برنامه اقدام (action playbook) می‌گیریم: چه کسانی از لیست انتظار دعوت شوند و چه کسانی به یادآور نیاز دارند. می‌توانیم آن را به شکل CSV دانلود کنیم. به‌صورت محلی از REST API پایتون استفاده می‌کند و روی GitHub Pages داخل مرورگر و بدون سرور اجرا می‌شود.</div>
+          <div class="fa-note">💡 نکته: خروجی واقعی این دکمه روی فایل تک‌رویداد <code>sample_upcoming_event.csv</code> (بدون تاریخچه خام کامل) ممکن است <code>140.5</code> و <code>18</code> نفر نشان دهد؛ نگران نباش و همان عدد روی صفحه را بخوان.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 4 -->
+  <section class="card">
+    <div class="part-head">
+      <div class="head-left">
+        <span class="time">6:30 – 8:00</span>
+        <span class="slide-tag">Slide 7 → Slide 8</span>
+        <h2 class="section-title">Part 4 — Honest Limits and Ending</h2>
+      </div>
+      <button type="button" class="listen-btn no-print" data-target="sec4">🔊 Listen</button>
+    </div>
+    <div class="col-labels no-print">
+      <span>English Script (Read Aloud)</span>
+      <span class="fa-label">ترجمه فارسی و توضیح نکته</span>
+    </div>
+
+    <div id="sec4">
+      <div class="pair">
+        <div class="en-col">Before I finish, here are four honest limitations.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> قبل از تمام کردن، این‌ها چهار محدودیت صادقانه پروژه هستند.</div>
+          <div class="fa-note">💡 گفتن محدودیت‌ها توسط خودت نشانه بلوغ علمی است و دست داور را می‌بندد تا نتواند به عنوان «اشکال پنهان‌شده» رویش دست بگذارد.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">First, the educational data is simulated. And on the real medical data, capacity is assumed, so the cost savings there are a benchmark, not a real clinic cost.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> اول، داده آموزشی شبیه‌سازی‌شده است. و در داده واقعی پزشکی، ظرفیت فرضی است، پس صرفه‌جویی هزینه در آن یک بنچمارک است، نه هزینه واقعی یک کلینیک.</div>
+          <div class="fa-note">💡 خیلی دقیق و حرفه‌ای! در کد پزشکی، ظرفیت = ۹۰٪ تعداد ثبت‌نام فرض شده است تا مقایسه منصفانه مدل‌ها ممکن شود.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">Second, for late sign-ups, our 80% range covers only 65% of cases. In that test, a simple average was slightly cheaper than our buffer, but our buffer cut overflow events from 20% to about 9%.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> دوم، برای ثبت‌نام‌های دیرهنگام، بازه ۸۰٪ ما فقط ۶۵٪ موارد را پوشش می‌دهد. در آن تست، میانگین ساده کمی از بافر ما ارزان‌تر بود، اما بافر ما رویدادهای سرریز را از ۲۰٪ به حدود ۹٪ کم کرد.</div>
+          <div class="fa-note">💡 اعداد دقیق مسیر <code>unseen_regs</code>: پوشش <code>65.3%</code>، هزینه <code>3.46</code> (میانگین) در برابر <code>3.74</code> (بافر)، نرخ سرریز <code>8.7%</code> در برابر <code>20.0%</code> (کاهش ۵۶.۷٪). اگر جریمه سرریز از <code>3.93x</code> بیشتر باشد بافر برنده است.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">Third, the noise factor reached its limit of 6.0 on educational data because of shared shocks like weather or exams.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> سوم، ضریب نویز در داده آموزشی به سقف ۶.۰ رسید، به دلیل شوک‌های مشترک مثل هوا یا امتحانات.</div>
+          <div class="fa-note">💡 این همان ضریب بیش‌پراکندگی (<code>phi / φ</code>) است که برای پایداری عددی بین <code>[1.0, 6.0]</code> محدود شده. یعنی اتفاقات سطح کل رویداد که در داده فردی نیستند، واریانس واقعی را بالا برده‌اند.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">Fourth, on the Advance-Only track, ROC-AUC is 0.60, because the Kaggle data has no calendar or email information.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> چهارم، در مسیر Advance-Only، مقدار ROC-AUC برابر ۰.۶۰ است، چون داده Kaggle هیچ اطلاعاتی از تقویم یا ایمیل ندارد.</div>
+          <div class="fa-note">💡 عدد دقیق <code>0.601</code> است. یعنی این حداقلِ عملکرد واقعی وقتی هیچ سیگنال تعامل قبل از رویداد در دسترس نیست.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">The main message is simple: calibrated probabilities, not yes-or-no labels, are what make capacity planning reliable.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> پیام اصلی ساده است: احتمالات کالیبره‌شده — و نه برچسب‌های بله یا خیر — چیزی هستند که برنامه‌ریزی ظرفیت را قابل اعتماد می‌کنند.</div>
+          <div class="fa-note">💡 این جمله طلایی جمع‌بندی (Takeaway) توست؛ آرام‌تر و کمی بلندتر از جمله‌های قبلی بگو.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">All results can be reproduced with one command, and 8 out of 8 tests pass in GitHub Actions. We also clearly disclose that we used Antigravity, Hydrogen model only, to help write code structure, the web dashboard, and documents.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> همه نتایج با یک دستور دوباره تولید می‌شوند و ۸ تست از ۸ تست در GitHub Actions پاس می‌شوند. همچنین شفاف اعلام می‌کنیم که از Antigravity (فقط مدل Hydrogen) برای کمک به ساختار کد، داشبورد وب و مستندات استفاده کرده‌ایم.</div>
+          <div class="fa-note">💡 شفافیت درباره هوش مصنوعی طبق قانون مسابقه ضروری است. هیچ جزئیاتی را پنهان نکن تا ریسک رد صلاحیت صفر شود.</div>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="en-col">Thank you very much. I am ready for your questions.</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> خیلی ممنون. آماده پاسخ به سوالات شما هستم.</div>
+          <div class="fa-note">💡 با اعتمادبه‌نفس تمام کن و لبخند بزن. داشبورد را همان‌جا باز نگه دار تا اگر سوالی پرسیدند سریع رویش نشان دهی!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JUDGE Q&A -->
+  <section class="card">
+    <div class="part-head">
+      <h2 class="section-title">3. Judge Q&amp;A (Short Answers)</h2>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-head">
+        <strong>1. Why did Logistic Regression beat XGBoost?</strong>
+        <button type="button" class="listen-btn no-print" data-target="qa1">🔊 Listen</button>
+      </div>
+      <div class="qa-grid">
+        <div class="en-col" id="qa1">“We ranked models by calibrated Brier score, and Logistic Regression was best, but the differences were small. We chose it because it is simple, fast, and easy to explain.”</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> «ما مدل‌ها را با امتیاز Brier کالیبره‌شده رتبه‌بندی کردیم و رگرسیون لجستیک بهترین شد، اما اختلاف‌ها کم بود. آن را انتخاب کردیم چون ساده، سریع و قابل توضیح است.»</div>
+          <div class="fa-note">💡 عدد دقیق در آموزشی: Brier رگرسیون لجستیک <code>0.1823</code> در برابر XGBoost برابر <code>0.1829</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-head">
+        <strong>2. Why is your medical F1 lower than All-Attend?</strong>
+        <button type="button" class="listen-btn no-print" data-target="qa2">🔊 Listen</button>
+      </div>
+      <div class="qa-grid">
+        <div class="en-col" id="qa2">“About 80% of people come, so saying ‘everyone comes’ gives a high F1 but zero information. We tune for Balanced Accuracy to really catch no-shows, and we use probabilities for capacity.”</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> «حدود ۸۰٪ افراد می‌آیند، بنابراین گفتنِ ‘همه می‌آیند’ یک F1 بالا می‌دهد ولی صفر اطلاعات دارد. ما روی Balanced Accuracy تنظیم می‌کنیم تا غایب‌ها را واقعی تشخیص دهیم و برای ظرفیت از احتمال استفاده می‌کنیم.»</div>
+          <div class="fa-note">💡 اگر عدد پرسیدند: پزشکی All-Attend F1 برابر <code>0.898</code> و Bal. Acc برابر <code>0.500</code>؛ مدل ما F1 برابر <code>0.583</code> و Bal. Acc برابر <code>0.672</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-head">
+        <strong>3. How do you stop data leakage?</strong>
+        <button type="button" class="listen-btn no-print" data-target="qa3">🔊 Listen</button>
+      </div>
+      <div class="qa-grid">
+        <div class="en-col" id="qa3">“We split events by date. History uses only earlier events. And a pytest test changes future labels to prove past features do not change.”</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> «ما رویدادها را بر اساس تاریخ جدا می‌کنیم. سابقه فقط از رویدادهای قبلی استفاده می‌کند. و یک تست pytest برچسب‌های آینده را عوض می‌کند تا ثابت کند ویژگی‌های گذشته تغییری نمی‌کنند.»</div>
+          <div class="fa-note">💡 اسم تست داخل کد: <code>test_causal_history_zero_future_leakage</code> در <code>tests/test_pipeline.py</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-head">
+        <strong>4. Where is the web programming part?</strong>
+        <button type="button" class="listen-btn no-print" data-target="qa4">🔊 Listen</button>
+      </div>
+      <div class="qa-grid">
+        <div class="en-col" id="qa4">“A live GitHub Pages dashboard with a capacity simulator, local explanations, a one-click CSV demo, a playbook download, and a local Python REST API at /api/predict.”</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> «یک داشبورد زنده روی GitHub Pages با شبیه‌ساز ظرفیت، توضیحات محلی دلیل پیش‌بینی، دموی CSV تک‌کلیک، دانلود playbook و یک REST API محلی پایتون در مسیر <code>/api/predict</code>.»</div>
+          <div class="fa-note">💡 یادآوری: فایل سرور وب در <code>src/smart_event/web_server.py</code> است و هم فایل داشبورد و هم API JSON را سرو می‌کند.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-head">
+        <strong>5. Why two datasets, and how are they different?</strong>
+        <button type="button" class="listen-btn no-print" data-target="qa5">🔊 Listen</button>
+      </div>
+      <div class="qa-grid">
+        <div class="en-col" id="qa5">“The simulated one has capacity, waitlists, and event features, so it tests our full capacity advice. The real Kaggle one proves prediction accuracy on real people, but it has no real capacity, so we assumed it as 90% of registrations.”</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> «نسخه شبیه‌سازی‌شده ظرفیت، لیست انتظار و ویژگی‌های رویداد دارد، پس کل پیشنهاد ظرفیت را تست می‌کند. نسخه واقعی Kaggle دقت پیش‌بینی روی افراد واقعی را ثابت می‌کند، ولی ظرفیت واقعی ندارد، پس آن را ۹۰٪ تعداد ثبت‌نام‌ها فرض کردیم.»</div>
+          <div class="fa-note">💡 این عدد ۹۰٪ دقیقاً داخل <code>src/smart_event/data/adapters.py</code> پیاده‌سازی شده است.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-head">
+        <strong>6. Why is the Advance-Only AUC only 0.60?</strong>
+        <button type="button" class="listen-btn no-print" data-target="qa6">🔊 Listen</button>
+      </div>
+      <div class="qa-grid">
+        <div class="en-col" id="qa6">“It is a harder, more honest problem. Same-day walk-ins almost always come, so removing them leaves less signal. We report it openly.”</div>
+        <div class="fa-col">
+          <div class="fa-tr"><strong>ترجمه:</strong> «این یک مسئله سخت‌تر و صادقانه‌تر است. مراجعه‌های همان‌روزه تقریباً همیشه می‌آیند، پس با حذف آن‌ها سیگنال کمتری باقی می‌ماند. ما آن را صریح و باز گزارش می‌کنیم.»</div>
+          <div class="fa-note">💡 در دیتای پزشکی وقتی افراد همان‌روزه (۳۴.۹٪) حذف شوند، فقط ویژگی‌های ساده‌ای مثل سن، فاصله زمانی و پیامک باقی می‌ماند؛ با اضافه کردن دعوت تقویم و ایمیل در دیتای واقعی سازمانی، AUC بالاتر می‌رود.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE BUILDING PROMPT -->
+  <section class="card no-print">
+    <div class="part-head">
+      <h2 class="section-title">4. Slide-Building Prompt</h2>
+      <button type="button" class="copy-btn" id="copyPromptBtn">📋 Copy Prompt</button>
+    </div>
+    <p class="subtitle-note">متن داخل کادر زیر را کپی کن و داخل ابزار اسلایدساز بگذار. اسم واقعی تب‌ها و دکمه‌های <code>reports/dashboard.html</code> هم اضافه شده‌اند.</p>
+    <div class="prompt-box" id="slidePrompt">Build a 16:9 presentation for the iWISE AI &amp; Web Programming Challenge, Challenge 20 "Smart Event Intelligence". Audience: judges. Total talk time: 8 minutes. Language: English. Style: clean, minimal, big numbers, very little text per slide (max 12 words per bullet, max 4 bullets), one accent color, sans-serif font, consistent layout, numbers at least 40 pt, icons and simple charts instead of paragraphs. Do NOT invent any number: use only the numbers listed below.
+
+Verified numbers to use:
+- Simulated educational dataset: 14,075 registrations, 150 events.
+- Real Kaggle Medical Appointment dataset: 110,527 real visits (capacity assumed at 90% of registrations; ~1/3 same-day walk-ins).
+- Model ranking criterion: calibrated Brier score (Logistic Regression + isotonic best on all 4 tracks; differences small).
+- ROC-AUC: ~0.76 simulated (0.757), ~0.73 real medical (0.726), ~0.60 Advance-Only (0.601).
+- Medical F1 trap: All-Attend F1 = 0.898 (Balanced Accuracy = 0.500) vs. our model Balanced Accuracy = 0.672 (F1 = 0.583).
+- Cost savings vs. fixed historical average: ~41% simulated (12.62 vs. 21.37), ~35% real medical (4.82 vs. 7.41).
+- EVT-121 demo: 152 seats, 190 registered (152 confirmed, 38 waitlist), forecast 140.2 (80% range 123–158), recommend inviting 19, catering 147, actual 143.
+- Live Tester: Calendar Accepted = 89.9% (Committed) vs. Declined = 56.5% (Persuadable).
+- Honest limits: late sign-ups (unseen_regs) 80% range covers 65.3%, buffer cuts overflow from 20% to ~9% (8.7%), noise factor phi cap = 6.0, Advance-Only AUC = 0.60.
+- Verification &amp; AI disclosure: 8 out of 8 tests pass in GitHub Actions CI; Antigravity (Hydrogen model only) disclosed.
+
+Verified dashboard.html tab and button names:
+- Evaluation Track dropdown: "Educational Events (Simulated) — Unseen Future Events"
+- Tab 1: "Capacity Simulator" (select EVT-121, change seat cost)
+- Tab 4: "Live Tester &amp; CSV Upload" (Calendar Invite Status = Accepted / Declined; buttons: "Run Demo on EVT-121", "Download Action Playbook")
+
+On EVERY slide add speaker notes with: (a) the exact 1-2 sentences to say, (b) the time budget. On every slide where I must switch to the live dashboard, add a visible corner badge "DEMO CUE" with the exact click path, in this format: "▶ DEMO: dashboard.html → [tab] → [action]".</div>
+  </section>
+</div>
+
+<script>
+let activeBtn = null;
+
+function resetListenBtn(btn) {
+  if (!btn) return;
+  btn.textContent = "🔊 Listen";
+  btn.classList.remove("playing");
+}
+
+function collectEnglishText(el) {
+  const enNodes = el.querySelectorAll(".en-col");
+  if (enNodes.length > 0) {
+    return Array.from(enNodes).map(n => n.innerText.trim()).join(" ");
+  }
+  return el.innerText.trim();
+}
+
+document.querySelectorAll(".listen-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (!("speechSynthesis" in window)) return;
+    if (activeBtn === btn && window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      resetListenBtn(activeBtn);
+      activeBtn = null;
+      return;
+    }
+    const el = document.getElementById(btn.dataset.target);
+    if (!el) return;
+    window.speechSynthesis.cancel();
+    resetListenBtn(activeBtn);
+    const u = new SpeechSynthesisUtterance(collectEnglishText(el));
+    u.lang = "en-US";
+    u.rate = 0.9;
+    u.onend = u.onerror = () => {
+      if (activeBtn === btn) {
+        resetListenBtn(btn);
+        activeBtn = null;
+      }
+    };
+    activeBtn = btn;
+    btn.textContent = "⏹ Stop";
+    btn.classList.add("playing");
+    window.speechSynthesis.speak(u);
+  });
+});
+
+document.getElementById("copyPromptBtn").addEventListener("click", async () => {
+  const text = document.getElementById("slidePrompt").innerText;
+  const btn = document.getElementById("copyPromptBtn");
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = "✅ Copied!";
+    setTimeout(() => { btn.textContent = "📋 Copy Prompt"; }, 2000);
+  } catch (e) {
+    btn.textContent = "Select & Copy Manually";
+  }
+});
+</script>
+</body>
+</html>

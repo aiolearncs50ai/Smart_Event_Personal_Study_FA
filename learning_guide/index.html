@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آموزش ساده مفاهیم پروژه — کالیبراسیون، SHAP و تجمیع ظرفیت</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f1f5f9; color: #0f172a; font-family: Tahoma, Vazirmatn, Arial, sans-serif; line-height: 1.85; overflow-x: hidden; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
+  .hero { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 26px 30px; border-radius: 16px; margin-bottom: 22px; box-shadow: 0 8px 20px rgba(15,23,42,0.14); }
+  .hero h1 { margin: 0; font-size: 22px; }
+  .hero p { margin: 8px 0 0; color: #cbd5e1; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 22px; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); transition: transform 0.15s, border-color 0.15s; }
+  .card:hover { transform: translateY(-3px); border-color: #2563eb; }
+  .num { display: inline-block; background: #eff6ff; color: #1d4ed8; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; width: fit-content; }
+  .card h2 { margin: 0 0 8px; font-size: 17px; color: #0f172a; }
+  .card p { margin: 0 0 14px; font-size: 13.5px; color: #475569; }
+  .cta { color: #2563eb; font-weight: 700; font-size: 13px; }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 12px 36px; }
+    .hero { padding: 20px 18px; border-radius: 14px; }
+    .hero h1 { font-size: 18px; line-height: 1.5; }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .card { padding: 16px 16px; grid-column: auto !important; }
+    .card h2 { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>آموزش ساده و کاربردی مفاهیم کلیدی پروژه (Smart Event Intelligence)</h1>
+    <p>سه درس کوتاه و تصویری به زبان روزمره — همراه با مثال‌های واقعی از همین پروژه چالش ۲۰</p>
+  </div>
+  <div class="grid">
+    <a class="card" href="presenter_master_guide_fa.html" style="border-color:#2563eb; background:#eff6ff; grid-column: 1 / -1;">
+      <div>
+        <span class="num" style="background:#2563eb; color:#fff;">شروع از اینجا • جامع صفر تا صد</span>
+        <h2>دفترچه کامل ارائه و دفاع در برابر داور (همه مفاهیم از پایه + متن ۸ دقیقه‌ای + ۱۰ سوال سخت)</h2>
+        <p>بدون فرض قبلی: آموزش کامل رگرسیون لجستیک و log-odds، فرق درخت‌ها، ROC-AUC / Balanced Accuracy / MCC و راز F1، نشت زمانی و GroupKFold، کالیبراسیون، Poisson-Binomial، نقشه کدها و متن آماده ارائه حول EVT-121.</p>
+      </div>
+      <span class="cta">باز کردن دفترچه کامل ارائه ←</span>
+    </a>
+    <a class="card" href="presentation_dictionary_fa.html" style="border-color:#059669; background:#ecfdf5;">
+      <div>
+        <span class="num" style="background:#059669; color:#fff;">جدید • روز ارائه</span>
+        <h2>دیکشنری کامل کلمات + تلفظ صوتی</h2>
+        <p>تمام اصطلاحات انگلیسی ارائه با تلفظ فارسی، فونتیک IPA، معنی، مثال واقعی و دکمه پخش صوتی (قابل جستجو و فیلتر روی گوشی).</p>
+      </div>
+      <span class="cta" style="color:#059669;">باز کردن دیکشنری تلفظ ←</span>
+    </a>
+    <a class="card" href="spoken_pitch_script_en.html" style="border-color:#4f46e5; background:#eef2ff;">
+      <div>
+        <span class="num" style="background:#4f46e5; color:#fff;">جدید • متن انگلیسی</span>
+        <h2>متن کامل ارائه ۸ دقیقه‌ای (کلمه‌به‌کلمه انگلیسی)</h2>
+        <p>متن آماده خواندن جلوی داورها (~۱,۰۰۰ کلمه) با زمان‌بندی دقیق، راهنمای کلیک‌های دمو روی EVT-121 و پاسخ آماده ۴ سوال اصلی.</p>
+      </div>
+      <span class="cta" style="color:#4f46e5;">باز کردن متن انگلیسی ←</span>
+    </a>
+    <a class="card" href="01_probability_calibration.html">
+      <div>
+        <span class="num">درس ۱</span>
+        <h2>کالیبراسیون احتمال (Calibration)</h2>
+        <p>چرا عددی که مدل به عنوان «احتمال» می‌دهد همیشه واقعی نیست، فرق Platt و Isotonic چیست، و Brier/ECE چه چیزی را می‌سنجند؟</p>
+      </div>
+      <span class="cta">باز کردن درس ۱ ←</span>
+    </a>
+    <a class="card" href="02_model_interpretability_shap.html">
+      <div>
+        <span class="num">درس ۲</span>
+        <h2>تفسیرپذیری مدل و SHAP</h2>
+        <p>چطور از جعبه سیاه بفهمیم مدل «چرا» چنین تصمیمی گرفته؟ بازی تقسیم امتیاز بین ویژگی‌ها و تله‌های علیتی مثل SMS.</p>
+      </div>
+      <span class="cta">باز کردن درس ۲ ←</span>
+    </a>
+    <a class="card" href="03_event_aggregation_and_uncertainty.html">
+      <div>
+        <span class="num">درس ۳</span>
+        <h2>تجمیع، عدم قطعیت و ظرفیت سالن</h2>
+        <p>چرا نباید ۰ و ۱ها را جمع زد؟ توزیع Poisson-Binomial، بیش‌پراکندگی (φ) و فرمول کاهش هزینه ظرفیت چیست؟</p>
+      </div>
+      <span class="cta">باز کردن درس ۳ ←</span>
+    </a>
+  </div>
+</div>
+</body>
+</html>

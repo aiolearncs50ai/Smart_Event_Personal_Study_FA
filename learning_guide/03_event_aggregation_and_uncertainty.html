@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درس ۳: تجمیع رویداد، عدم قطعیت و بهینه‌سازی ظرفیت</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f1f5f9; color: #0f172a; font-family: Tahoma, Vazirmatn, Arial, sans-serif; line-height: 1.9; overflow-x: hidden; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 48px; }
+  .nav { margin-bottom: 14px; font-size: 13px; }
+  .nav a { color: #2563eb; text-decoration: none; font-weight: 700; }
+  .hero { background: linear-gradient(135deg, #0f172a, #7c2d12); color: #fff; padding: 22px 26px; border-radius: 14px; margin-bottom: 18px; }
+  .hero h1 { margin: 0; font-size: 21px; }
+  .hero p { margin: 6px 0 0; color: #fed7aa; font-size: 13.5px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  h2 { color: #9a3412; margin: 0 0 10px; font-size: 17px; border-bottom: 2px solid #ffedd5; padding-bottom: 6px; }
+  .box { background: #fff7ed; border-inline-start: 4px solid #ea580c; padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .ok { background: #ecfdf5; border-inline-start: 4px solid #059669; padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: right; }
+  th { background: #fff7ed; color: #9a3412; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; direction: ltr; display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 12px 36px; }
+    .hero { padding: 18px 16px; }
+    .hero h1 { font-size: 18px; line-height: 1.5; }
+    .card { padding: 15px 14px; }
+    h2 { font-size: 15.5px; }
+    body { font-size: 14px; line-height: 1.85; }
+    table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    th, td { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a href="index.html">← بازگشت به فهرست آموزش‌ها</a></div>
+  <div class="hero">
+    <h1>درس ۳: تجمیع رویداد، عدم قطعیت و بهینه‌سازی ظرفیت به زبان ساده</h1>
+    <p>چطور از احتمال تک‌نفره می‌رسیم به «بازه اطمینان جمعیت»، تصمیم لیست انتظار و «کاهش ~۳۵ تا ۴۱٪ هزینه نسبت به نرخ ثابت»؟</p>
+  </div>
+
+  <div class="card">
+    <h2>۱. اشتباه رایج: چرا نباید برچسب‌های ۰ و ۱ را جمع بزنیم؟</h2>
+    <p>فرض کن ۵۰ نفر در یک سمینار ثبت‌نام کرده‌اند و احتمال واقعی آمدن هر کدام <strong>۵۵٪</strong> است:</p>
+    <ul>
+      <li><strong>روش اشتباه (جمع برچسب ۵۰٪+):</strong> چون ۵۵٪ بیشتر از ۵۰٪ است، سیستم به همه می‌گوید <code>Attend (1)</code>! پس جمع می‌زند و می‌گوید <strong>۵۰ نفر</strong> می‌آیند — یعنی ۱۰۰٪ صندلی‌ها را رزرو می‌کند و نزدیک ۲۲ صندلی خالی می‌ماند!</li>
+      <li><strong>روش درست (جمع احتمال‌های کالیبره‌شده):</strong> <code>50 × 0.55 = 27.5</code> نفر! پس انتظار داریم حدود <strong>۲۷ تا ۲۸ نفر</strong> بیایند.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>۲. توزیع <code>Poisson-Binomial</code> به زبان خیلی ساده</h2>
+    <p>وقتی سکه می‌اندازی و همه سکه‌ها ۵۰-۵۰ هستند، اسمش توزیع <strong>Binomial</strong> است. اما در رویداد ما آدم‌ها مثل سکه‌های یکسان نیستند: علی شانسش ۸۵٪ است، مریم ۶۰٪ است، رضا ۲۵٪ است!</p>
+    <div class="box">
+      <strong>Poisson-Binomial</strong> یعنی: <em>«اگر ۱۰۰ نفر را با احتمال‌های متفاوتشان هم‌زمان بیندازیم، چقدر احتمال دارد دقیقاً ۴۰ نفر بیایند؟ چقدر احتمال دارد ۴۱ نفر؟ ... چقدر احتمال دارد از ظرفیت ۵۰ نفری سالن بیشتر شود؟»</em>
+      <br>ما در فایل <code>planner.py</code> با برنامه‌نویسی پویا (Dynamic Programming) این توزیع کامل را دقیق حساب می‌کنیم تا هم <strong>بازه اطمینان ۸۰٪ و ۹۵٪</strong> بدهیم و هم <strong>ریسک سرریز <code>P(N &gt; C)</code></strong> را.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>۳. بیش‌پراکندگی (<code>Overdispersion φ</code>) چیست؟ (تشبیه باران و ترافیک)</h2>
+    <p>توزیع Poisson-Binomial فرض می‌کند آمدن علی و رضا هیچ ربطی به هم ندارد. اما در دنیای واقعی، ممکن است روز کارگاه باران شدیدی ببارد یا ترافیک شود یا یک امتحان دانشگاهی بیفتد — در آن صورت <strong>خیلی‌ها با هم نمی‌آیند!</strong></p>
+    <p>پس نوسان واقعی رویدادها کمی پهن‌تر از حالت مستقل است. ما این ضریب پهنا (<code>φ</code>) را روی رویدادهای Validation اندازه می‌گیریم (<code>φ = 6.0</code> در دیتاست آموزشی و <code>1.80</code> در دیتاست واقعی) و بازه را به اندازه واقعیت پهن می‌کنیم. نتیجه در پروژه ما عالی شد:</p>
+    <div class="ok">
+      بازه ۸۰٪ ما واقعاً <strong>۸۰.۰٪</strong> رویدادهای تست آموزشی و <strong>۸۴.۶٪</strong> جلسات واقعی را در بر گرفت، و بازه ۹۵٪ بین <strong>۹۶.۷٪ تا ۹۷.۱٪</strong> را پوشش داد!
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>۴. مدیریت هزینه نامتقارن و لیست انتظار (مقایسه منصفانه با نرخ ثابت تاریخی)</h2>
+    <p>در عمل، اگر صندلی خالی بماند ضررش مثلاً <strong>۱ واحد</strong> است (پذیرایی اضافه)، اما اگر مهمان بیاید و جا نباشد (سرریز)، ضررش <strong>۲.۵ واحد</strong> است (نارضایتی و هزینه اضطراری).</p>
+    <p>سیستم ما در <code>planner.py</code> یک عدد بهینه برای تدارکات/ظرفیت انتخاب می‌کند و اگر جای خالی مطمئن دید، دقیقاً محاسبه می‌کند <strong>چند نفر از لیست انتظار (<code>Waitlisted</code>)</strong> را می‌توان ارتقا داد بدون اینکه ریسک سرریز از ۲۵٪ بالاتر برود.</p>
+    <table>
+      <tr><th>سیاست ظرفیت (روی ۳۰ رویداد تست آموزشی)</th><th>میانگین کمبود جا</th><th>میانگین صندلی خالی</th><th>میانگین هزینه عملیاتی</th></tr>
+      <tr><td>ساده‌لوحانه (تدارک برای ۱۰۰٪ ثبت‌نامی‌ها — غیرواقع‌بینانه)</td><td>۰.۰۰</td><td>۳۵.۶۷</td><td>۳۵.۶۷</td></tr>
+      <tr><td>میانگین ثابت تاریخی (مبنای منصفانه: ۶۳٪)</td><td>۵.۹۳</td><td>۶.۵۳</td><td>۲۱.۳۷</td></tr>
+      <tr><td><strong>سیستم هوشمند ما (احتمال کالیبره + حاشیه امن)</strong></td><td><strong>۲.۷۷</strong></td><td><strong>۵.۷۰</strong></td><td><strong>۱۲.۶۲ (~۴۰.۹٪ کاهش vs نرخ ثابت)</strong></td></tr>
+    </table>
+    <div class="ok">
+      <strong>مثال واقعی (<code>EVT-121</code>) و بنچمارک واقعی:</strong> در رویداد <code>EVT-121</code> با ظرفیت <code>152</code> و <code>190</code> ثبت‌نام (۳۸ نفر لیست انتظار)، مدل پیش‌بینی <code>140.17</code> حاضر را داد و دعوت <strong>۱۹ نفر</strong> از لیست انتظار را پیشنهاد کرد (حضور واقعی ۱۴۳ نفر شد). در بنچمارک واقعی ۳۴۴ جلسه پزشکی هم هزینه نسبت به نرخ ثابت تاریخی از <code>7.41</code> به <strong><code>4.82</code> (~۳۵.۰٪ کاهش)</strong> رسید. <em>محدودیت صادقانه:</em> در ترک ثبت‌نام‌های انتهایی صف (<code>unseen_regs</code>)، پوشش بازه‌ها به‌علت تغییر ترکیب صف <code>65.3% / 83.3%</code> است.
+    </div>
+  </div>
+</div>
+</body>
+</html>

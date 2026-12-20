@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دیکشنری تلفظ و اصطلاحات ارائه — Smart Event Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f1f5f9; --card: #fff; --border: #e2e8f0; --text: #0f172a; --muted: #475569;
+    --primary: #2563eb; --primary-soft: #eff6ff; --ok: #059669; --ok-soft: #ecfdf5;
+    --indigo: #4f46e5; --indigo-soft: #eef2ff;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: 'Vazirmatn', Tahoma, 'Segoe UI', Arial, sans-serif;
+    font-size: 15px; line-height: 1.8; overflow-x: hidden;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 14px 56px; }
+  .nav { margin-bottom: 12px; font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .nav a { color: var(--primary); text-decoration: none; font-weight: 700; }
+  .hero {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff;
+    padding: 24px 24px; border-radius: 16px; margin-bottom: 16px;
+    box-shadow: 0 8px 22px rgba(15,23,42,0.14);
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 21px; line-height: 1.45; }
+  .hero p { margin: 0; color: #cbd5e1; font-size: 13.5px; }
+  .toolbar {
+    position: sticky; top: 8px; z-index: 10;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px; margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  }
+  .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  #searchInput {
+    flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+    font-family: inherit; font-size: 14px; background: #f8fafc; color: var(--text);
+  }
+  .cats { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cat-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--muted);
+    padding: 5px 11px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .cat-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .count { font-size: 12px; color: var(--muted); margin: 0 2px 10px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .word-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 15px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .word-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .en-term {
+    direction: ltr; text-align: left; font-size: 16.5px; font-weight: 800; color: #1e3a8a;
+    line-height: 1.3;
+  }
+  .speak-btn {
+    border: 1px solid #bfdbfe; background: var(--primary-soft); color: var(--primary);
+    border-radius: 9px; padding: 5px 10px; font-size: 12px; font-weight: 700;
+    cursor: pointer; flex-shrink: 0; font-family: inherit;
+  }
+  .speak-btn:active { transform: scale(0.96); }
+  .pron-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px; }
+  .pron-fa { background: var(--ok-soft); color: #065f46; padding: 2px 9px; border-radius: 7px; font-weight: 700; }
+  .pron-ipa { direction: ltr; color: #64748b; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  .cat-tag { background: var(--indigo-soft); color: var(--indigo); padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; width: fit-content; }
+  .meaning { font-size: 13.8px; color: var(--text); font-weight: 600; }
+  .example {
+    direction: ltr; text-align: left; background: #f8fafc; border-left: 3px solid var(--primary);
+    padding: 7px 10px; border-radius: 6px; font-size: 12.5px; color: #334155; line-height: 1.55;
+  }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .hero { padding: 18px 16px; }
+    .hero h1 { font-size: 18px; }
+    .toolbar { position: static; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="index.html">← فهرست راهنماها</a>
+    <a href="spoken_pitch_script_en.html">متن آماده ارائه انگلیسی ←</a>
+  </div>
+  <header class="hero">
+    <h1>دیکشنری کامل کلمات، تلفظ و جملات ارائه (چالش ۲۰)</h1>
+    <p>بر اساس کل محتوای پروژه و متن ارائه ۸ دقیقه‌ای — با تلفظ فارسی، فونتیک انگلیسی، معنی، مثال واقعی و دکمه پخش صوتی (<code>🔊</code>) سازگار با موبایل.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="search-row">
+      <input type="search" id="searchInput" placeholder="جستجو به فارسی یا انگلیسی (مثلاً calibration، سرریز، waitlist)...">
+    </div>
+    <div class="cats" id="catBar"></div>
+  </div>
+  <div class="count" id="countInfo"></div>
+  <div class="grid" id="wordGrid"></div>
+</div>
+
+<script>
+const WORDS = [
+  // Problem & Capacity
+  { t: "Attendance Prediction", fa: "اَتِندِنس پرِدیکشِن", ipa: "/əˈtɛndəns prɪˈdɪkʃən/", c: "مسئله و ظرفیت", m: "پیش‌بینی حضور (شرکت‌کنندگان)", e: "Our system focuses on pre-event attendance prediction." },
+  { t: "Capacity Management", fa: "کَپَسِتی مَنِجمِنت", ipa: "/kəˈpæsɪti ˈmænɪdʒmənt/", c: "مسئله و ظرفیت", m: "مدیریت ظرفیت سالن و منابع", e: "It supports data-driven capacity management under uncertainty." },
+  { t: "Turnout", fa: "تِرن‌اوت", ipa: "/ˈtɜːrnaʊt/", c: "مسئله و ظرفیت", m: "تعداد واقعی حاضران در روز رویداد", e: "Actual turnout for EVT-121 was 143 attendees." },
+  { t: "Overestimating", fa: "اُور-اِستِمیتینگ", ipa: "/ˌoʊvərˈɛstɪmeɪtɪŋ/", c: "مسئله و ظرفیت", m: "بیش‌برآوردی (بیشتر از واقعیت حساب کردن)", e: "Overestimating attendance wastes catering and venue budget." },
+  { t: "Underestimating", fa: "آندِر-اِستِمیتینگ", ipa: "/ˌʌndərˈɛstɪmeɪtɪŋ/", c: "مسئله و ظرفیت", m: "کم‌برآوردی (کمتر از واقعیت حساب کردن)", e: "Underestimating turnout risks room overflow." },
+  { t: "Overflow", fa: "اُورفلو", ipa: "/ˈoʊvərfloʊ/", c: "مسئله و ظرفیت", m: "سرریز شدن سالن (مهمان بیشتر از صندلی)", e: "Our buffer cuts the overflow event rate by 56.7%." },
+  { t: "Waitlist", fa: "وِیت‌لیست", ipa: "/ˈweɪtlɪst/", c: "مسئله و ظرفیت", m: "لیست انتظار", e: "38 registrants are currently on the waitlist." },
+  { t: "Promote (from waitlist)", fa: "پرُومُوت", ipa: "/prəˈmoʊt/", c: "مسئله و ظرفیت", m: "ارتقا دادن / دعوت کردن از لیست انتظار", e: "The model recommends promoting 19 waitlisted registrants." },
+  { t: "Catering", fa: "کِیتِرینگ", ipa: "/ˈkeɪtərɪŋ/", c: "مسئله و ظرفیت", m: "پذیرایی / تدارکات غذا و نوشیدنی", e: "Recommended catering count for EVT-121 is 147." },
+  { t: "Asymmetric Cost", fa: "اِی‌سیمِتریک کاست", ipa: "/ˌeɪsɪˈmɛtrɪk kɔːst/", c: "مسئله و ظرفیت", m: "هزینه نامتقارن (جریمه سرریز ≠ صندلی خالی)", e: "We model asymmetric cost: 2.5x for overflow vs 1.0x for empty seats." },
+  { t: "Underutilization", fa: "آندِر-یوتِلایزِیشِن", ipa: "/ˌʌndərˌjuːtɪlaɪˈzeɪʃən/", c: "مسئله و ظرفیت", m: "خالی ماندن بیش‌ازحد ظرفیت سالن", e: "Downsize the room if underutilization probability is very high." },
+  { t: "Breakeven", fa: "برِیک‌ایوِن", ipa: "/ˈbreɪkˌiːvən/", c: "مسئله و ظرفیت", m: "نقطه سربه‌سر", e: "Smart Buffer wins on cost whenever overflow penalty exceeds 3.93x breakeven." },
+  { t: "Action Tiers", fa: "اَکشِن تیرز", ipa: "/ˈækʃən tɪərz/", c: "مسئله و ظرفیت", m: "سطل‌ها / سطوح اقدام عملیاتی", e: "We group registrants into three action tiers: Committed, Persuadable, and High Risk." },
+  { t: "Committed", fa: "کامیتِد", ipa: "/kəˈmɪtɪd/", c: "مسئله و ظرفیت", m: "متعهد / حضور تقریباً قطعی (≥۷۵٪)", e: "Committed registrants require no extra reminder outreach." },
+  { t: "Persuadable", fa: "پِرسوئِدِبِل", ipa: "/pərˈsweɪdəbəl/", c: "مسئله و ظرفیت", m: "متردد / قابل ترغیب با یادآور (۴۰–۷۵٪)", e: "Target reminders strictly at unacknowledged persuadable registrants." },
+  { t: "Playbook", fa: "پلِی‌بوک", ipa: "/ˈpleɪbʊk/", c: "مسئله و ظرفیت", m: "راهنمای/لیست آماده اقدام عملیاتی", e: "You can download the actionable outreach playbook directly as a CSV." },
+  { t: "Venue", fa: "وِنیو", ipa: "/ˈvɛnjuː/", c: "مسئله و ظرفیت", m: "محل برگزاری / سالن رویداد", e: "Venue capacity for EVT-121 is 152 seats." },
+
+  // Data & Provenance
+  { t: "Provenance", fa: "پراوِنِنس", ipa: "/ˈprɒvɪnəns/", c: "داده و ممیزی", m: "منشأ / اصالت واقعی یا مصنوعی بودن داده", e: "We maintain transparent data provenance across both datasets." },
+  { t: "Simulated / Synthetic", fa: "سیمیولِیتِد / سینتِتیک", ipa: "/ˈsɪmjʊleɪtɪd / sɪnˈθɛtɪk/", c: "داده و ممیزی", m: "شبیه‌سازی‌شده / مصنوعی", e: "Our educational benchmark is explicitly labeled as simulated data." },
+  { t: "Empirical Benchmark", fa: "ایمپیرِکِل بِنچ‌مارک", ipa: "/ɪmˈpɪrɪkəl ˈbɛntʃmɑːrk/", c: "داده و ممیزی", m: "بنچمارک تجربی (روی داده واقعی)", e: "The Kaggle medical dataset serves as our real-world empirical benchmark." },
+  { t: "Longitudinal", fa: "لانجیتیودینال", ipa: "/ˌlɒndʒɪˈtjuːdɪnəl/", c: "داده و ممیزی", m: "طولی / دنباله‌دار در طول زمان", e: "We model longitudinal participant behavior across 150 events." },
+  { t: "Same-day Walk-in", fa: "سِیم‌دِی واک‌این", ipa: "/seɪm deɪ ˈwɔːkɪn/", c: "داده و ممیزی", m: "مراجعه / ثبت‌نام همان‌روز", e: "34.9% of medical appointments are same-day walk-ins." },
+  { t: "Selection Bias", fa: "سِلِکشِن بایِس", ipa: "/sɪˈlɛkʃən ˈbaɪəs/", c: "داده و ممیزی", m: "سوگیری انتخاب", e: "Raw SMS correlation reflects selection bias, not negative causality." },
+  { t: "Confounding", fa: "کانفاوندینگ", ipa: "/kənˈfaʊndɪŋ/", c: "داده و ممیزی", m: "تداخل / اثر مخدوش‌کننده متغیر سوم", e: "Stratifying by lead time isolates walk-in confounding." },
+  { t: "Lead Time", fa: "لید تایم", ipa: "/liːd taɪm/", c: "داده و ممیزی", m: "فاصله زمانی بین ثبت‌نام تا شروع رویداد", e: "Longer lead time generally increases no-show probability." },
+  { t: "Cold-Start", fa: "کُلد استارت", ipa: "/koʊld stɑːrt/", c: "داده و ممیزی", m: "شروع سرد (شرکت‌کننده تازه‌وارد بدون سابقه)", e: "Bayesian smoothing stabilizes predictions for cold-start newcomers." },
+  { t: "Data Leakage", fa: "دِیتا لیکِج", ipa: "/ˈdeɪtə ˈliːkɪdʒ/", c: "داده و ممیزی", m: "نشت داده (تقلب ناخواسته از اطلاعات آینده)", e: "Our pipeline enforces strict zero data leakage." },
+  { t: "Causal History", fa: "کازال هیستُری", ipa: "/ˈkɔːzəl ˈhɪstəri/", c: "داده و ممیزی", m: "سابقه اکیداً علّی (فقط رویدادهای قبل‌تر)", e: "Causal history only reads events strictly earlier than the target timestamp." },
+  { t: "Chronological Split", fa: "کرانُلاجیکال اسپلیت", ipa: "/ˌkrɒnəˈlɒdʒɪkəl splɪt/", c: "داده و ممیزی", m: "تقسیم زمانی (گذشته برای آموزش، آینده برای تست)", e: "We evaluate models using a strict chronological split." },
+  { t: "Queue Shift", fa: "کیو شیفت", ipa: "/kjuː ʃɪft/", c: "داده و ممیزی", m: "تغییر ترکیب صف (تجمع لیست انتظار در انتها)", e: "Intra-event queue shift increases calibration error in unseen_regs." },
+  { t: "Canonical Schema", fa: "کَنانیکال اسکیما", ipa: "/kəˈnɒnɪkəl ˈskiːmə/", c: "داده و ممیزی", m: "ساختار/قالب ستون‌های استاندارد و واحد", e: "Adapters normalize both CSV formats into a single canonical schema." },
+  { t: "Operational Cutoff", fa: "آپِرِیشِنال کات‌آف", ipa: "/ˌɒpəˈreɪʃənəl ˈkʌtɒf/", c: "داده و ممیزی", m: "نقطه زمانی قطع داده (مثلاً ۲۴–۴۸ ساعت قبل)", e: "Engagement features reflect a T-24h operational cutoff." },
+  { t: "No-Show", fa: "نُو-شُو", ipa: "/noʊ ʃoʊ/", c: "داده و ممیزی", m: "غیبت / نیامدن بعد از ثبت‌نام", e: "Overall no-show rate is roughly 20% in the medical dataset." },
+
+  // Modeling & Statistics
+  { t: "Logistic Regression", fa: "لاجِستیک ریگرِشِن", ipa: "/ləˈdʒɪstɪk rɪˈɡrɛʃən/", c: "مدل و آمار", m: "رگرسیون لجستیک (مدل خطی احتمال)", e: "Regularized Logistic Regression outperformed tree models on all four tracks." },
+  { t: "Regularized", fa: "رِگیولَرایزد", ipa: "/ˈrɛɡjʊləraɪzd/", c: "مدل و آمار", m: "منظم‌شده (جلوگیری از حفظ‌کردن نویز)", e: "A regularized linear boundary generalizes smoothly to unseen events." },
+  { t: "Overfitting", fa: "اُورفیتینگ", ipa: "/ˈoʊvərˌfɪtɪŋ/", c: "مدل و آمار", m: "بیش‌برازش (حفظ‌کردن داده آموزش و ضعف در تست)", e: "Simpler models avoided overfitting event-specific noise." },
+  { t: "Generalization", fa: "جِنِرالایزِیشِن", ipa: "/ˌdʒɛnərəlaɪˈzeɪʃən/", c: "مدل و آمار", m: "تعمیم‌پذیری روی داده‌های کاملاً جدید", e: "We test temporal generalization across 30 unseen future events." },
+  { t: "Log-Odds", fa: "لاگ-آدز", ipa: "/lɔːɡ ɒdz/", c: "مدل و آمار", m: "لگاریتم شانس (خروجی خطی قبل از تبدیل به احتمال)", e: "The Live Tester explains each factor's contribution in log-odds." },
+  { t: "Bayesian Smoothing", fa: "بِیژیَن اسمودینگ", ipa: "/ˈbeɪziən ˈsmuːðɪŋ/", c: "مدل و آمار", m: "اسموتینگ / نرم‌سازی بیزی", e: "Bayesian smoothing shrinks sparse participant histories toward the global prior." },
+  { t: "GroupKFold", fa: "گروپ-کِی‌فُلد", ipa: "/ɡruːp keɪ foʊld/", c: "مدل و آمار", m: "اعتبارسنجی متقاطع گروه‌بندی‌شده روی رویداد", e: "We benchmark five classifiers using 5-fold GroupKFold grouped by event_id." },
+  { t: "Out-of-Fold (OOF)", fa: "اوت-آو-فُلد", ipa: "/aʊt əv foʊld/", c: "مدل و آمار", m: "پیش‌بینی روی بخشی از داده که مدل ندیده", e: "Calibration is fit strictly on out-of-fold validation predictions." },
+  { t: "Calibration", fa: "کَلیبرِیشِن", ipa: "/ˌkælɪˈbreɪʃən/", c: "مدل و آمار", m: "کالیبراسیون (واقعی‌سازی عدد احتمال)", e: "Accurate calibration ensures individual probabilities can be summed." },
+  { t: "Isotonic Regression", fa: "آیسُتانیک ریگرِشِن", ipa: "/ˌaɪsəˈtɒnɪk rɪˈɡrɛʃən/", c: "مدل و آمار", m: "رگرسیون ایزوتونیک (کالیبراسیون پله‌ای غیرنزولی)", e: "Isotonic regression achieved calibration error below 3%." },
+  { t: "Platt Scaling", fa: "پلَت اسکِیلینگ", ipa: "/plæt ˈskeɪlɪŋ/", c: "مدل و آمار", m: "کالیبراسیون سیگموئیدی / پلت", e: "We compare Platt scaling against Isotonic regression on validation Brier score." },
+  { t: "Brier Score", fa: "برایِر اسکُور", ipa: "/ˈbraɪər skɔːr/", c: "مدل و آمار", m: "امتیاز برایر (میانگین مربع خطای احتمال، کمتر بهتر)", e: "Models are ranked by calibrated validation Brier score." },
+  { t: "ECE (Expected Calibration Error)", fa: "ای-سی-ای", ipa: "/ɪkˈspɛktɪd ˌkælɪˈbreɪʃən ˈɛrər/", c: "مدل و آمار", m: "خطای کالیبراسیون مورد انتظار", e: "Our ECE is 0.0245 on simulated educational events and 0.0259 on real sessions." },
+  { t: "Balanced Accuracy", fa: "بَلِنست اَکیورِسی", ipa: "/ˈbælənst ˈækjʊrəsi/", c: "مدل و آمار", m: "دقت متعادل (میانگین تشخیص حاضر و غایب)", e: "We tune binary thresholds on Balanced Accuracy instead of raw F1." },
+  { t: "MCC (Matthews Correlation)", fa: "اِم-سی-سی", ipa: "/ˈmæθjuːz ˌkɒrɪˈleɪʃən/", c: "مدل و آمار", m: "ضریب همبستگی متیوز (-1 تا +1)", e: "An All-Attend baseline yields MCC = 0.000 despite high F1." },
+  { t: "Threshold", fa: "ترِش‌هُلد", ipa: "/ˈθrɛʃhoʊld/", c: "مدل و آمار", m: "آستانه تصمیم‌گیری (تبدیل احتمال به ۰/۱)", e: "At threshold 0.815, medical precision reaches 96.2%." },
+  { t: "Imbalanced Classes", fa: "ایمبَلِنست کلَسِز", ipa: "/ɪmˈbælənst ˈklæsɪz/", c: "مدل و آمار", m: "کلاس‌های نامتوازن (مثلاً ۸۰٪ حاضر vs ۲۰٪ غایب)", e: "Optimizing F1 under imbalanced classes collapses toward All-Attend." },
+  { t: "Discrimination", fa: "دیسکریمینِیشِن", ipa: "/dɪˌskrɪmɪˈneɪʃən/", c: "مدل و آمار", m: "قدرت تفکیک بین دو کلاس", e: "ROC-AUC measures ranking discrimination across all thresholds." },
+  { t: "Poisson-Binomial", fa: "پواسان-باینُمیال", ipa: "/pwɑːˈsɒn baɪˈnoʊmiəl/", c: "مدل و آمار", m: "توزیع پواسان-دوجمله‌ای (افراد با احتمال متفاوت)", e: "We compute the exact Poisson-Binomial distribution via dynamic programming." },
+  { t: "Heterogeneous", fa: "هِتِروجینیِس", ipa: "/ˌhɛtərəˈdʒiːniəs/", c: "مدل و آمار", m: "ناهمگن / متفاوت از هم", e: "Unlike Binomial, Poisson-Binomial handles heterogeneous probabilities." },
+  { t: "Dynamic Programming", fa: "داینَمیک پرُگرَمینگ", ipa: "/daɪˈnæmɪk ˈproʊɡræmɪŋ/", c: "مدل و آمار", m: "برنامه‌نویسی پویا (روش دقیق و سریع محاسبه)", e: "Dynamic programming computes the exact headcount PMF in milliseconds." },
+  { t: "Overdispersion (phi)", fa: "اُور-دیسپِرشِن (فای)", ipa: "/ˌoʊvərdɪˈspɜːrʒən (faɪ)/", c: "مدل و آمار", m: "بیش‌پراکندگی (واریانس بیشتر از حالت مستقل)", e: "Empirical overdispersion phi accounts for correlated event-level shocks." },
+  { t: "Correlated Shocks", fa: "کارِلِیتِد شاکس", ipa: "/ˈkɒrɪleɪtɪd ʃɒks/", c: "مدل و آمار", m: "شوک‌های همبسته (باران، ترافیک، امتحان)", e: "Shared weather or transit shocks push actual variance above independent assumptions." },
+  { t: "Prediction Interval / Coverage", fa: "پرِدیکشِن اینتِروال / کاوِرِج", ipa: "/prɪˈdɪkʃən ˈɪntərvəl / ˈkʌvərɪdʒ/", c: "مدل و آمار", m: "بازه پیش‌بینی / درصد پوشش واقعی", e: "Our 80% prediction interval achieved 80.0% actual coverage on educational holdouts." },
+  { t: "Conformal Prediction", fa: "کانفُرمال پرِدیکشِن", ipa: "/kənˈfɔːrməl prɪˈdɪkʃən/", c: "مدل و آمار", m: "پیش‌بینی هم‌دیس (تنظیم بازه اطمینان در آینده)", e: "In production, conformal prediction can further tighten interval coverage." },
+  { t: "Interpretability / Explainability", fa: "اینتِرپرِتِبیلیتی / اِکسپلِینِبیلیتی", ipa: "/ɪnˌtɜːrprɪtəˈbɪlɪti/", c: "مدل و آمار", m: "تفسیرپذیری / قابل توضیح بودن مدل", e: "Our Live Tester adds local explainability directly in the browser." },
+
+  // Engineering, Web & Pitch Phrases
+  { t: "Reproducibility", fa: "ریپرُدیوسِبیلیتی", ipa: "/ˌriːprəˌdjuːsəˈbɪlɪti/", c: "مهندسی و ارائه", m: "تکرارپذیری کامل نتایج با یک دستور", e: "A single CLI command guarantees full reproducibility." },
+  { t: "Invariance Test", fa: "اینوِریِنس تِست", ipa: "/ɪnˈvɛəriəns tɛst/", c: "مهندسی و ارائه", m: "تست تغییرناپذیری (بررسی ضدنشت داده)", e: "Our invariance test flips future labels to verify past features stay identical." },
+  { t: "Static Historical Rate", fa: "استَتیک هیستُریکال رِیت", ipa: "/ˈstætɪk hɪˈstɒrɪkəl reɪt/", c: "مهندسی و ارائه", m: "نرخ ثابت تاریخی (مبنای منصفانه مقایسه)", e: "We benchmark cost savings against the realistic static historical rate." },
+  { t: "Caveat / Limitation", fa: "کَویات / لیمیتِیشِن", ipa: "/ˈkæviæt / ˌlɪmɪˈteɪʃən/", c: "مهندسی و ارائه", m: "هشدار / محدودیت علمی صادقانه", e: "Let me briefly highlight four honest limitations of our evaluation." },
+  { t: "Graceful Fallback", fa: "گرِیسفول فال‌بَک", ipa: "/ˈɡreɪsfʊl ˈfɔːlbæk/", c: "مهندسی و ارائه", m: "بازگشت نرم و بدون خطا به حالت آفلاین", e: "The dashboard has a graceful fallback to an in-browser scorer when offline." },
+  { t: "AI Disclosure", fa: "اِی-آی دیسکلوژِر", ipa: "/eɪ aɪ dɪsˈkloʊʒər/", c: "مهندسی و ارائه", m: "افشای شفاف استفاده از هوش مصنوعی", e: "In full compliance with Rule 6.5, our AI disclosure is documented in the README." },
+  { t: "Deployment", fa: "دیپلُیمِنت", ipa: "/dɪˈplɔɪmənt/", c: "مهندسی و ارائه", m: "انتشار / استقرار عملیاتی سیستم", e: "Live deployment is hosted on GitHub Pages alongside a local REST API." },
+  { t: "Takeaway", fa: "تِیک‌اَوِی", ipa: "/ˈteɪkəweɪ/", c: "مهندسی و ارائه", m: "پیام و نتیجه‌گیری اصلی", e: "The key takeaway is that calibrated odds beat binary labels for capacity planning." },
+  { t: "Trade-off", fa: "ترِید-آف", ipa: "/ˈtreɪdɒf/", c: "مهندسی و ارائه", m: "معامله / بده‌بستان بین دو معیار", e: "Lower medical F1 is an intentional trade-off for balanced class separation." },
+  { t: "Walk through", fa: "واک ترو", ipa: "/wɔːk θruː/", c: "مهندسی و ارائه", m: "قدم‌به‌قدم توضیح دادن / نشان دادن", e: "Let me walk you through EVT-121 live in the dashboard." },
+  { t: "Sanity Check", fa: "سَنِتی چِک", ipa: "/ˈsænɪti tʃɛk/", c: "مهندسی و ارائه", m: "بررسی منطقی و سریع درستی خروجی", e: "The Advance-Only track acts as a sanity check without walk-in inflation." },
+  { t: "Scaffold / Scaffolding", fa: "اسکَفُلد / اسکَفُلدینگ", ipa: "/ˈskæfəldɪŋ/", c: "مهندسی و ارائه", m: "ساختار اولیه / اسکلت‌بندی کد", e: "AI assisted with initial code scaffolding and UI formatting." },
+];
+
+const cats = ["همه", ...new Set(WORDS.map(w => w.c))];
+let activeCat = "همه";
+
+const catBar = document.getElementById("catBar");
+const grid = document.getElementById("wordGrid");
+const countInfo = document.getElementById("countInfo");
+const searchInput = document.getElementById("searchInput");
+
+let activeSpeakBtn = null;
+
+function resetSpeakBtn(btn) {
+  if (!btn) return;
+  btn.textContent = "🔊 پخش";
+  btn.style.background = "#eff6ff";
+  btn.style.borderColor = "#bfdbfe";
+  btn.style.color = "#2563eb";
+}
+
+function speakWord(text, btn) {
+  if (!("speechSynthesis" in window)) return;
+  if (activeSpeakBtn === btn && window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    resetSpeakBtn(activeSpeakBtn);
+    activeSpeakBtn = null;
+    return;
+  }
+  window.speechSynthesis.cancel();
+  resetSpeakBtn(activeSpeakBtn);
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = 0.88;
+  u.onend = u.onerror = () => {
+    if (activeSpeakBtn === btn) {
+      resetSpeakBtn(btn);
+      activeSpeakBtn = null;
+    }
+  };
+  activeSpeakBtn = btn;
+  btn.textContent = "⏹ توقف";
+  btn.style.background = "#fef2f2";
+  btn.style.borderColor = "#fecaca";
+  btn.style.color = "#dc2626";
+  window.speechSynthesis.speak(u);
+}
+
+function renderCats() {
+  catBar.innerHTML = cats.map(c =>
+    `<button type="button" class="cat-btn ${c === activeCat ? 'active' : ''}" data-c="${c}">${c}</button>`
+  ).join("");
+  catBar.querySelectorAll(".cat-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.dataset.c;
+      renderCats();
+      renderWords();
+    });
+  });
+}
+
+function renderWords() {
+  const q = searchInput.value.trim().toLowerCase();
+  const list = WORDS.filter(w => {
+    const matchCat = activeCat === "همه" || w.c === activeCat;
+    const matchQ = !q || [w.t, w.fa, w.m, w.e, w.c].some(s => s.toLowerCase().includes(q));
+    return matchCat && matchQ;
+  });
+  countInfo.textContent = `نمایش ${list.length} اصطلاح از ${WORDS.length} اصطلاح کاربردی ارائه`;
+  grid.innerHTML = list.map((w, idx) => `
+    <div class="word-card">
+      <div class="word-top">
+        <div>
+          <span class="cat-tag">${w.c}</span>
+          <div class="en-term">${w.t}</div>
+        </div>
+        <button type="button" class="speak-btn" data-txt="${w.t.replace(/"/g, '&quot;')}">🔊 پخش</button>
+      </div>
+      <div class="pron-row">
+        <span class="pron-fa">${w.fa}</span>
+        <span class="pron-ipa">${w.ipa}</span>
+      </div>
+      <div class="meaning">${w.m}</div>
+      <div class="example">${w.e}</div>
+    </div>
+  `).join("");
+  grid.querySelectorAll(".speak-btn").forEach(b => {
+    b.addEventListener("click", () => speakWord(b.dataset.txt, b));
+  });
+}
+
+searchInput.addEventListener("input", renderWords);
+renderCats();
+renderWords();
+</script>
+</body>
+</html>
