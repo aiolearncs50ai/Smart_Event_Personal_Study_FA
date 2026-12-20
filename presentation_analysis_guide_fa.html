@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>راهنمای تحلیلی و متن ارائه — چالش ۲۰ (Smart Event Intelligence)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #f1f5f9; color: #0f172a; font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.85; overflow-x: hidden; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 26px 20px 48px; }
+.hero { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 24px 28px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(15,23,42,0.12); }
+.hero h1 { margin: 0; font-size: 22px; }
+.hero p { margin: 6px 0 0; color: #cbd5e1; font-size: 13.5px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px 26px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+h2 { color: #1e3a8a; margin: 0 0 12px; font-size: 18px; border-bottom: 2px solid #eff6ff; padding-bottom: 8px; }
+h3 { color: #0f172a; margin: 16px 0 6px; font-size: 15px; }
+.callout { background: #eff6ff; border-radius: 9px; padding: 12px 16px; margin: 12px 0; border-inline-start: 4px solid #2563eb; }
+.qa { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 12px 16px; margin: 10px 0; }
+.qa strong { color: #1e3a8a; }
+ul, ol { padding-inline-start: 22px; margin: 8px 0; }
+li { margin-bottom: 6px; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; direction: ltr; display: inline-block; font-size: 13px; max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .wrap { padding: 14px 12px 36px; }
+  .hero { padding: 18px 16px; border-radius: 12px; }
+  .hero h1 { font-size: 18px; line-height: 1.5; }
+  .card { padding: 16px 15px; }
+  h2 { font-size: 16px; }
+  body { font-size: 14px; line-height: 1.85; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>تحلیل جامع نتایج و راهنمای ارائه (چالش ۲۰: Smart Event Intelligence)</h1>
+    <p>نسخه اصلاح‌شده، شفاف و آماده ارائه برای جلسه ۸ تا ۱۰ دقیقه‌ای Zoom در iWISE</p>
+  </div>
+
+  <div class="card">
+    <h2>۱. شفافیت کامل درباره داده‌ها (قانون الزامی مسابقه)</h2>
+    <ul>
+      <li><strong>دیتاست آموزشی (<code>educational_events.csv</code> — ۱۴,۰۷۵ ثبت‌نام، ۱۵۰ رویداد):</strong> صریحاً اعلام می‌کنیم یک <strong>دیتاست شبیه‌سازی‌شده</strong> (منطبق بر ویژگی‌های رویدادهای آموزشی مثل ظرفیت، لیست انتظار، قیمت بلیت و تایید تقویم) است؛ عدد <code>ROC-AUC = 0.757</code> را جایگزین نتیجه واقعی دنیا جا نمی‌زنیم.</li>
+      <li><strong>بنچمارک واقعی (<code>medical_noshow.csv</code> — ۱۱۰,۵۲۷ رکورد واقعی از Kaggle):</strong> شواهد واقعی ما از رفتار انسان‌هاست (۱,۷۲۲ جلسه بالای ۱۰ نفر)، همراه با track مجزای <strong><code>Advance-Only (lead &gt;= 1d)</code></strong> بدون مراجعات همان‌روز.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>۲. تحلیل مدل‌ها، کالیبراسیون و رفع تله F1</h2>
+    <ul>
+      <li><strong>چرا آستانه را روی <code>Balanced Accuracy</code> گذاشتیم؟</strong> وقتی ۶۴ تا ۸۲ درصد شرکت‌کنندگان حاضر می‌شوند، پیش‌بینی «همه Attend» بدون هیچ قدرت تفکیکی <code>F1</code> بالایی می‌گیرد (<code>0.898</code> در پزشکی، <code>MCC = 0</code>). با تنظیم آستانه روی <code>Balanced Accuracy</code>، تفکیک واقعی به <code>0.678</code> (آموزشی) و <code>0.672</code> (پزشکی) با <code>MCC = 0.345 / 0.280</code> رسید و پایین‌تر بودن F1 مدل (<code>0.583</code> در برابر <code>0.898</code>) یک انتخاب آگاهانه است.</li>
+      <li><strong>چرا احتمال کالیبره‌شده مهم‌تر از برچسب است؟</strong> تصمیم ظرفیت سالن به برچسب ۰/۱ تکیه نمی‌کند، بلکه جمع احتمال‌های کالیبره‌شده <code>Isotonic</code> (با <code>ECE = 0.0245</code> در آموزشی و <code>0.0259</code> در پزشکی) را به توزیع <code>Poisson-Binomial</code> می‌برد.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>۳. مقایسه منصفانه صرفه‌جویی هزینه (نه با خط پایه ۱۰۰٪!)</h2>
+    <div class="callout">
+      به جای مقایسه با فرض غیرواقعی «۱۰۰٪ ثبت‌نامی‌ها می‌آیند»، مقایسه اصلی ما با سیاست واقع‌بینانه <strong>نرخ ثابت تاریخی</strong> است:
+      <ul>
+        <li>در ۳۰ رویداد آموزشی: <code>12.62</code> در برابر <code>21.37</code> ← <strong>~۴۰.۹٪ کاهش هزینه عملیاتی</strong></li>
+        <li>در ۳۴۴ جلسه واقعی پزشکی: <code>4.82</code> در برابر <code>7.41</code> ← <strong>~۳۵.۰٪ کاهش هزینه عملیاتی</strong></li>
+        <li><strong>سناریوی عینی برای اسلاید (<code>EVT-121</code>):</strong> ظرفیت <code>152</code>، ثبت‌نام <code>190</code> نفر (۱۵۲ تایید + ۳۸ لیست انتظار) ← پیش‌بینی مدل: <code>140.17</code> نفر (بازه ۸۰٪: ۱۲۳–۱۵۸) و پیشنهاد <strong>دعوت ۱۹ نفر از لیست انتظار</strong> (حضور واقعی ۱۴۳ نفر، خطا ۲.۸۳).</li>
+        <li>در <code>unseen_regs</code> (صادقانه): به خاطر کوچکی بازه پایانی صف، <code>Mean Only = 3.46</code> کمی ارزان‌تر از <code>Smart Buffer = 3.74</code> شد اما با دو برابر نرخ سرریز (<code>20%</code> در برابر <code>9%</code>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>۴. محدودیت‌های صادقانه (اسلاید Limitations)</h2>
+    <ol>
+      <li>دیتاست آموزشی شبیه‌سازی‌شده است و در محیط واقعی باید روی لاگ واقعی سازمان آموزش مجدد ببیند.</li>
+      <li>در <code>unseen_regs</code> به خاطر تمرکز لیست انتظار در ۲۰٪ انتهای صف، <code>ECE = 0.130</code> و پوشش بازه‌ها <code>65.3% / 83.3%</code> است.</li>
+      <li>ضریب بیش‌پراکندگی <code>phi</code> برای پایداری عددی روی سقف <code>[1.0, 6.0]</code> محدود شده که در آموزشی به سقف <code>6.0</code> رسیده است.</li>
+      <li>ویژگی‌های یادآور و تقویم برای نقطه تصمیم‌گیری <strong>T-24h / T-48h قبل از رویداد</strong> تعریف شده‌اند؛ پیش‌بینی زودتر در <code>Advance-Only</code> سنجیده شده است (<code>AUC = 0.601</code>).</li>
+      <li><strong>افشای ابزار AI:</strong> برای اسکافولد پایتون، رابط داشبورد و قالب‌بندی مستندات از <strong>Antigravity (فقط مدل Hydrogen)</strong> استفاده شده و ممیزی داده، طراحی ارزیابی بدون نشت و تایید تست‌ها توسط تیم انجام شده است.</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>راهنمای جامع پروژه — Smart Event Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-soft: #64748b;
+    --indigo: #4f46e5;
+    --indigo-dark: #312e81;
+    --indigo-soft: #eef2ff;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --radius: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at 50% 0%, #eef2ff 0%, var(--bg) 38%);
+    color: var(--text);
+    font-family: 'Vazirmatn', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.95;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layout {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* Sidebar TOC */
+  .sidebar {
+    position: sticky;
+    top: 20px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 4px 16px rgba(15,23,42,0.04);
+  }
+  .sidebar-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-soft);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  @media (max-width: 960px) {
+    .sidebar { position: static; }
+    .toc-list { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  }
+  .toc-list a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 11px;
+    border-radius: 10px;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toc-list a:hover {
+    background: var(--indigo-soft);
+    color: var(--indigo);
+    font-weight: 700;
+  }
+  .toc-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    background: var(--surface-2);
+    color: var(--text-soft);
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Main Content */
+  .main { min-width: 0; }
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #3730a3 100%);
+    color: #fff;
+    padding: 34px 32px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 14px 34px rgba(30,27,75,0.18);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(129,140,248,0.28), transparent 70%);
+    top: -80px; left: -60px;
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e0e7ff;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.45;
+  }
+  .hero p {
+    margin: 10px 0 0;
+    color: #cbd5e1;
+    font-size: 14.5px;
+    max-width: 720px;
+  }
+
+  /* Hero KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 700px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .kpi-val { font-size: 22px; font-weight: 800; color: var(--indigo); line-height: 1.25; }
+  .kpi-lbl { font-size: 12px; color: var(--text-soft); margin-top: 4px; font-weight: 500; }
+
+  /* Section Cards */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--surface-2);
+  }
+  .sec-icon {
+    width: 38px; height: 38px;
+    border-radius: 11px;
+    background: var(--indigo-soft);
+    color: var(--indigo);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .sec-head h2 { margin: 0; font-size: 18.5px; font-weight: 800; color: var(--text); }
+  .sec-sub { font-size: 12.5px; color: var(--text-soft); margin-top: 2px; }
+  h3 { font-size: 15px; font-weight: 700; color: var(--text); margin: 18px 0 8px; }
+  p { margin: 0 0 12px; color: var(--text-muted); }
+  ul, ol { padding-inline-start: 20px; margin: 8px 0 14px; color: var(--text-muted); }
+  li { margin-bottom: 7px; }
+
+  /* Callouts & Dual Grids */
+  .callout {
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+  .c-indigo { background: var(--indigo-soft); border-inline-start: 4px solid var(--indigo); color: #1e1b4b; }
+  .c-emerald { background: var(--emerald-soft); border-inline-start: 4px solid var(--emerald); color: #064e3b; }
+  .c-amber { background: var(--amber-soft); border-inline-start: 4px solid var(--amber); color: #78350f; }
+  .c-rose { background: var(--rose-soft); border-inline-start: 4px solid var(--rose); color: #881337; }
+
+  .two-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .three-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  @media (max-width: 720px) { .two-grid, .three-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .mini-card {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 15px 16px;
+    background: #fcfcfd;
+  }
+  .mini-card h4 { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; }
+  .mini-card p { margin: 0; font-size: 13.5px; }
+
+  /* Timeline Flow */
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  @media (max-width: 720px) { .flow { grid-template-columns: minmax(0, 1fr); } }
+  .flow-step {
+    border-radius: 12px;
+    padding: 13px 15px;
+    border: 1px dashed var(--border);
+    text-align: center;
+    font-size: 13px;
+  }
+  .flow-step strong { display: block; margin-bottom: 4px; font-size: 13.5px; }
+
+  /* Model Pills */
+  .model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .model-pill {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: var(--surface);
+  }
+  .model-pill.winner {
+    border-color: var(--indigo);
+    background: var(--indigo-soft);
+  }
+  .model-pill .mname { font-weight: 700; font-size: 13.5px; direction: ltr; display: block; color: var(--text); }
+  .model-pill .mdesc { font-size: 12px; color: var(--text-soft); margin-top: 4px; display: block; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: right; word-break: break-word; }
+  th { background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 12.5px; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    background: #f1f5f9;
+    color: #312e81;
+    padding: 2px 7px;
+    border-radius: 6px;
+    direction: ltr;
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12.5px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .b-ok { background: #d1fae5; color: #065f46; }
+  .b-warn { background: #fef3c7; color: #92400e; }
+  .b-rose { background: #ffe4e6; color: #9f1239; }
+  .b-indigo { background: #e0e7ff; color: #3730a3; }
+
+  svg {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    display: block;
+    margin: 14px auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  @media (max-width: 640px) {
+    .layout { padding: 12px 10px 44px; gap: 12px; }
+    .sidebar { padding: 12px; }
+    .toc-list a { font-size: 12px; padding: 6px 9px; }
+    .hero { padding: 20px 16px; border-radius: 14px; }
+    .hero h1 { font-size: 19px; line-height: 1.5; }
+    .section { padding: 16px 14px; border-radius: 12px; }
+    .sec-head h2 { font-size: 16px; }
+    body { font-size: 14px; line-height: 1.85; }
+    table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    th, td { white-space: nowrap; }
+    code { max-width: 100%; overflow-wrap: anywhere; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-title">فهرست بخش‌ها</div>
+    <nav class="toc-list">
+      <a href="#s1"><span class="toc-num">۱</span> مسئله چیست؟</a>
+      <a href="#s2"><span class="toc-num">۲</span> داده‌ها و تصمیم دیتاست</a>
+      <a href="#s3"><span class="toc-num">۳</span> جلوگیری از تقلب زمانی</a>
+      <a href="#s4"><span class="toc-num">۴</span> مدل‌های هوش مصنوعی</a>
+      <a href="#s5"><span class="toc-num">۵</span> کالیبراسیون احتمال</a>
+      <a href="#s6"><span class="toc-num">۶</span> تفسیرپذیری و SHAP</a>
+      <a href="#s7"><span class="toc-num">۷</span> تجمیع و مدیریت ظرفیت</a>
+      <a href="#s8"><span class="toc-num">۸</span> نقشه فایل‌های پروژه</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="hero">
+      <div class="hero-badge">Challenge 20 • Smart Event Intelligence</div>
+      <h1>آشنایی کامل با سیستم هوشمند پیش‌بینی حضور و مدیریت ظرفیت رویدادها</h1>
+      <p>راهنمای ساده، تصویری و جامع از صفر تا صد: مفاهیم علمی، دلیل تصمیم‌های مهندسی و نحوه کارکرد واقعی کل پروژه</p>
+    </header>
+
+    <div class="kpi-strip">
+      <div class="kpi-card"><div class="kpi-val">0.757</div><div class="kpi-lbl">دقت تفکیک (ROC-AUC آموزشی شبیه‌سازی‌شده)</div></div>
+      <div class="kpi-card"><div class="kpi-val">0.0245</div><div class="kpi-lbl">خطای کالیبراسیون احتمال (ECE)</div></div>
+      <div class="kpi-card"><div class="kpi-val">~40.9%</div><div class="kpi-lbl">کاهش هزینه vs نرخ ثابت (۳۵٪ واقعی)</div></div>
+      <div class="kpi-card"><div class="kpi-val">8 / 8</div><div class="kpi-lbl">تست‌های خودکار (بدون نشت + API وب)</div></div>
+    </div>
+
+    <section id="s1" class="section">
+      <div class="sec-head">
+        <div class="sec-icon">۱</div>
+        <div>
+          <h2>اصلاً این پروژه چیست و چه مشکلی را حل می‌کند؟</h2>
+          <div class="sec-sub">چرا تعداد ثبت‌نامی‌ها برای برنامه‌ریزی سالن و منابع کافی نیست؟</div>
+        </div>
+      </div>
+      <p>فرض کن یک موسسه آموزشی می‌خواهد یک <strong>کارگاه ۴۰ نفره</strong> برگزار کند و ۵۰ نفر در سایت ثبت‌نام می‌کنند. تجربه نشان می‌دهد روز رویداد هیچ‌وقت همه ۵۰ نفر نمی‌آیند؛ شاید ۳۲ نفر بیایند یا گاهی ۴۴ نفر!</p>
+      <div class="two-grid">
+        <div class="mini-card" style="background: var(--amber-soft); border-color: #fde68a;">
+          <h4>اگر زیادی خوش‌بین باشیم (بیش‌برآوردی)</h4>
+          <p>سالن بزرگ اجاره می‌کنیم، ۵۰ بسته پذیرایی و جزوه آماده می‌کنیم، اما ۱۸ صندلی خالی می‌ماند و بودجه و منابع سازمان هدر می‌رود.</p>
+        </div>
+        <div class="mini-card" style="background: var(--rose-soft); border-color: #fecdd3;">
+          <h4>اگر زیادی بدبین باشیم (کم‌برآوردی)</h4>
+          <p>یا سالن سرریز می‌شود و مهمانان دم در بی‌جا می‌مانند، یا از ترس شلوغی یادمان می‌رود از <strong>لیست انتظار</strong> نفر جایگزین کنیم.</p>
+        </div>
+      </div>
+      <div class="callout c-indigo">
+        <strong>راه‌حل سیستم ما:</strong> قبل از شروع رویداد، احتمال حضور تک‌تک افراد را دقیق محاسبه می‌کند، مجموع جمعیت مورد انتظار سالن را همراه با <strong>بازه اطمینان</strong> تخمین می‌زند و دقیقاً می‌گوید سالن مناسب است، کوچک‌سازی شود، چند نفر از لیست انتظار دعوت شوند یا به چه کسانی یادآور بفرستیم.
+      </div>
+    </section>
+
+    <section id="s2" class="section">
+      <div class="sec-head">
+        <div class="sec-icon">۲</div>
+        <div>
+          <h2>داده‌ها چیستند و چرا از «دو دیتاست» استفاده کردیم؟</h2>
+          <div class="sec-sub">تصمیم استراتژیک برای پوشش هم‌زمان ویژگی‌های آموزشی و رفتار واقعی انسان‌ها</div>
+        </div>
+      </div>
+      <p>از آنجا که مسابقه فایل داده عمومی منتشر نکرده بود، به‌جای اتکا به یک فایل ناقص، از دو دیتاست مکمل کنار هم استفاده کردیم:</p>
+      <table>
+        <thead>
+          <tr><th>نام دیتاست</th><th>ابعاد و مقیاس</th><th>چرا انتخابش کردیم؟</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>educational_events.csv</code><br><span class="badge b-indigo">شبیه‌سازی‌شده (Simulated)</span></td>
+            <td>۱۴,۰۷۵ ثبت‌نام<br>(۱۵۰ رویداد یکتا)</td>
+            <td>دیتاست <strong>شبیه‌سازی‌شده</strong> منطبق بر دامنه آموزشی؛ ویژگی‌های کمیاب در داده عمومی مثل نوع رویداد، ظرفیت ثابت سالن، لیست انتظار، قیمت بلیت، تایید تقویم و ایمیل‌های یادآور بازشده را در برش زمانی <strong>T-24h / T-48h قبل از رویداد</strong> مدل می‌کند.</td>
+          </tr>
+          <tr>
+            <td><code>medical_noshow.csv</code><br><span class="badge b-ok">داده‌واقعی (Kaggle)</span></td>
+            <td>۱۱۰,۵۲۷ رکورد واقعی<br>(۱,۷۲۲ جلسه بالای ۱۰ نفر)</td>
+            <td>شواهد <strong>۱۰۰٪ واقعی</strong> دنیای بیرون از رفتار حضور و غیاب انسان‌ها (۶۲,۲۹۹ فرد یکتا، ۲۴,۳۷۹ مراجعه‌کننده تکراری). روی دو حالت کل جلسات و <strong>فقط پیش‌ازموعد (<code>Advance-Only, lead &gt;= 1d</code>)</strong> ارزیابی شده است.</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>دو کشف مهم هنگام بررسی داده‌ها (EDA)</h3>
+      <ul>
+        <li><strong>تفاوت ثبت‌نام همان‌روز با پیش‌ازموعد:</strong> در داده واقعی، ۳۴.۹٪ افراد همان روز ثبت‌نام کرده و ۹۵.۴٪ حاضر شده‌اند؛ اما بقیه (<code>lead >= 1</code> روز قبل) ۲۸.۵٪ غیبت داشته‌اند. پس برای صداقت علمی، مدل را روی پیش‌ازموعدها (<code>Advance-Only</code>) هم جداگانه ارزیابی کردیم.</li>
+        <li><strong>تله علیتی پیامک (<code>SMS Selection Bias</code>):</strong> در ظاهر دریافت‌کنندگان پیامک غیبت بیشتری داشتند (۲۷.۶٪ در برابر ۱۶.۷٪)؛ اما تحلیل ما نشان داد علتش این است که به ثبت‌نام‌های همان‌روز اصلاً پیامک فرستاده نمی‌شود!</li>
+      </ul>
+    </section>
+
+    <section id="s3" class="section">
+      <div class="sec-head">
+        <div class="sec-icon">۳</div>
+        <div>
+          <h2>مفهوم حیاتی: جلوگیری از «تقلب زمانی» (Zero Data Leakage)</h2>
+          <div class="sec-sub">چطور مطمئن شویم مدل روی اطلاعات آینده تقلب نکرده است؟</div>
+        </div>
+      </div>
+      <p>سابقه حضور قبلی یک فرد قوی‌ترین نشانه برای پیش‌بینی حضور فعلی اوست؛ اما یک تله خطرناک دارد:</p>
+      <div class="callout c-rose">
+        <strong>خطای مرگبار:</strong> اگر بخواهیم کارگاه <em>مهرماه</em> را پیش‌بینی کنیم، اما میانگین حضور فرد را از کل فایل (شامل غیبت‌های <em>آبان و آذر</em>) حساب کنیم، مدل آینده را دیده و نتیجه ارزیابی دروغین می‌شود!
+      </div>
+      <div class="flow">
+        <div class="flow-step" style="background: var(--emerald-soft); border-color: #a7f3d0;">
+          <strong>۱. گذشته (آزاد)</strong>
+          فقط رویدادهای قبل از تاریخ فعلی برای ساخت سابقه فرد دیده می‌شوند.
+        </div>
+        <div class="flow-step" style="background: var(--indigo-soft); border-color: #c7d2fe;">
+          <strong>۲. رویداد هدف</strong>
+          تازه‌واردها با <em>اسموت بیزی</em> و نرخ پایه منصفانه برآورد می‌شوند.
+        </div>
+        <div class="flow-step" style="background: var(--rose-soft); border-color: #fecdd3;">
+          <strong>۳. آینده (قفل‌شده)</strong>
+          مدل روی رویدادهای آینده که اصلاً ندیده ارزیابی می‌شود.
+        </div>
+      </div>
+      <p>علاوه بر تقسیم زمانی، یک تست خودکار در <code>pytest</code> نوشته‌ایم که برچسب‌های رویدادهای آینده را تغییر می‌دهد و چک می‌کند ویژگی‌های گذشته بیت‌به‌بیت دست‌نخورده بمانند.</p>
+    </section>
+
+    <section id="s4" class="section">
+      <div class="sec-head">
+        <div class="sec-icon">۴</div>
+        <div>
+          <h2>مدل‌های هوش مصنوعی چطور کار می‌کنند و چرا Logistic Regression برنده شد؟</h2>
+          <div class="sec-sub">مقایسه ۵ الگوریتم طبقه‌بندی در شرایط واقعی</div>
+        </div>
+      </div>
+      <div class="model-grid">
+        <div class="model-pill winner">
+          <span class="mname">Logistic Regression 🏆</span>
+          <span class="mdesc">مدل برتر! به هر ویژگی وزن می‌دهد و روی رویدادهای آینده بسیار پایدار است.</span>
+        </div>
+        <div class="model-pill">
+          <span class="mname">XGBoost</span>
+          <span class="mdesc">درخت‌های تقویتی متوالی برای یادگیری الگوهای غیرخطی پیچیده.</span>
+        </div>
+        <div class="model-pill">
+          <span class="mname">Random Forest</span>
+          <span class="mdesc">رأی‌گیری بین ۲۶۰ درخت تصمیم مستقل.</span>
+        </div>
+        <div class="model-pill">
+          <span class="mname">LightGBM</span>
+          <span class="mdesc">گرادیان بوستینگ سریع بر پایه هیستوگرام.</span>
+        </div>
+        <div class="model-pill">
+          <span class="mname">HistGradientBoosting</span>
+          <span class="mdesc">نسخه بومی و سریع بوستینگ در scikit-learn.</span>
+        </div>
+      </div>
+      <div class="callout c-emerald">
+        <strong>چرا مدل خطی منظم‌شده برنده شد؟</strong> وقتی مهندسی ویژگی را درست انجام دهیم (سابقه بیزی علّی، وضعیت تقویم، نرخ باز کردن یادآور و لگاریتم فاصله ثبت‌نام)، رابطه ویژگی‌ها با شانس حضور بسیار شفاف می‌شود و مدل خطی هنگام انتقال به رویدادهای جدید کمتر دچار Overfitting می‌شود.
+      </div>
+      <p>برای ارزیابی فردی، به جای بهینه‌سازی آستانه روی <code>F1</code> ساده (که در داده‌های نامتوازن با ۶۴–۸۲٪ حضور باعث می‌شود مدل به همه بگوید «می‌آید» و مثل خط پایه <code>All-Attend</code> بی‌اطلاعات شود)، آستانه دودویی را روی <strong><code>Balanced Accuracy</code></strong> تنظیم کردیم (<strong>۰.۶۷۸</strong> در آموزشی و <strong>۰.۶۷۲</strong> در بنچمارک واقعی با <code>MCC = 0.345 / 0.280</code> و <code>ROC-AUC = 0.757 / 0.726</code>). به همین دلیل F1 مدل عمداً پایین‌تر از خط پایه <code>All-Attend</code> دیده می‌شود (<code>0.583</code> در برابر <code>0.898</code> در پزشکی) تا غایبان واقعاً از حاضران تفکیک شوند، و تصمیم ظرفیت سالن مستقیماً از احتمال‌های کالیبره‌شده استفاده می‌کند.</p>
+    </section>
+
+    <section id="s5" class="section">
+      <div class="sec-head">
+        <div class="sec-icon">۵</div>
+        <div>
+          <h2>کالیبراسیون احتمال (Calibration) یعنی چه و چرا حیاتی است؟</h2>
+          <div class="sec-sub">تبدیل امتیاز خام مدل به احتمال واقعی و قابل‌جمع</div>
+        </div>
+      </div>
+      <p>خیلی وقت‌ها مدل ترتیب افراد را درست تشخیص می‌دهد، اما عددی که می‌دهد واقعی نیست (مثلاً می‌گوید ۸۰٪ ولی در واقعیت ۶۰٪ می‌آیند). اگر عدد احتمال دقیق نباشد، جمع زدن احتمال‌های ۱۰۰ نفر برای تخمین ظرفیت سالن غلط درمی‌آید!</p>
+      <p>ما خروجی مدل را روی داده‌های <code>Out-of-Fold</code> با دو روش <code>Platt Scaling</code> و <strong><code>Isotonic Regression</code></strong> تنظیم کردیم تا هر وقت مدل می‌گوید «۷۰٪ احتمال دارد بیاید»، واقعاً ۷۰ درصد موارد این‌طور باشد.</p>
+      <svg viewBox="0 0 560 230">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#4f46e5"/>
+            <stop offset="100%" stop-color="#059669"/>
+          </linearGradient>
+        </defs>
+        <line x1="65" y1="192" x2="515" y2="192" stroke="#cbd5e1" stroke-width="1.5"/>
+        <line x1="65" y1="20" x2="65" y2="192" stroke="#cbd5e1" stroke-width="1.5"/>
+        <line x1="65" y1="192" x2="495" y2="24" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="6,4"/>
+        <polyline fill="none" stroke="#e11d48" stroke-width="2.5" points="85,184 185,164 285,108 385,46 475,28"/>
+        <polyline fill="none" stroke="url(#g1)" stroke-width="3" points="85,182 185,148 285,108 385,68 475,30"/>
+        <text x="290" y="217" text-anchor="middle" font-size="11.5" font-family="Vazirmatn, sans-serif" fill="#475569">احتمال پیش‌بینی‌شده توسط مدل</text>
+        <text x="24" y="108" text-anchor="middle" font-size="11.5" font-family="Vazirmatn, sans-serif" fill="#475569" transform="rotate(-90 24 108)">حضور واقعی</text>
+        <text x="385" y="34" font-size="11" font-family="Vazirmatn, sans-serif" fill="#0f172a">خط ایده‌آل (y = x)</text>
+        <text x="125" y="176" font-size="11" font-family="Vazirmatn, sans-serif" fill="#e11d48">خام (منحرف)</text>
+        <text x="315" y="96" font-size="11" font-weight="700" font-family="Vazirmatn, sans-serif" fill="#059669">کالیبره‌شده (ECE = 2.45%)</text>
+      </svg>
+      <p>معیار <code>Brier Score</code> (مربع خطای احتمال: <strong>۰.۱۸۹۵</strong>) و <code>ECE</code> (اختلاف میانگین احتمال و واقعیت: <strong>۰.۰۲۴۵</strong> یعنی زیر ۲.۵٪ خطا) کیفیت این کالیبراسیون را تایید می‌کنند.</p>
+    </section>
+
+    <section id="s6" class="section">
+      <div class="sec-head">
+        <div class="sec-icon">۶</div>
+        <div>
+          <h2>تفسیرپذیری مدل و <code>SHAP</code> چیست؟</h2>
+          <div class="sec-sub">فهمیدن «چرا» مدل به یک نفر احتمال بالا یا پایین داده است</div>
+        </div>
+      </div>
+      <p>به جای اینکه مدل یک جعبه سیاه باشد، با ابزار <strong>SHAP</strong> (برگرفته از نظریه بازی‌ها) سهم هر ویژگی در تغییر احتمال هر فرد را محاسبه می‌کنیم — دقیقاً مثل تقسیم امتیاز یک برد بین بازیکنان تیم!</p>
+      <div class="callout c-amber">
+        <strong>مثال واقعی در پروژه ما:</strong> افزودن ویژگی‌های <code>calendar_invite_status</code> (تایید تقویم) و <code>reminder_open_rate</code> (نرخ باز کردن یادآور) به جای یک پرچم ساده، دقت پیش‌بینی را به‌طور محسوسی بالا برد چون قوی‌ترین نشانه‌های تعهد شرکت‌کنندگان بودند.
+      </div>
+    </section>
+
+    <section id="s7" class="section">
+      <div class="sec-head">
+        <div class="sec-icon">۷</div>
+        <div>
+          <h2>تجمیع رویداد، عدم قطعیت و مدیریت ظرفیت</h2>
+          <div class="sec-sub">از احتمال فردی تا تصمیم‌گیری اقتصادی سالن و لیست انتظار</div>
+        </div>
+      </div>
+      <ol>
+        <li><strong>جمع احتمال‌ها به جای شمارش ۰ و ۱:</strong> اگر ۵۰ نفر هر کدام ۵۵٪ شانس داشته باشند، جمع ۰/۱ می‌گوید ۵۰ نفر می‌آیند! اما جمع احتمال‌های کالیبره‌شده می‌گوید حدود ۲۷.۵ نفر می‌آیند.</li>
+        <li><strong>توزیع <code>Poisson-Binomial</code>:</strong> مثل پرتاب ۱۰۰ سکه است که احتمال شیر آمدن هر کدام فرق دارد. سیستم با برنامه‌نویسی پویا احتمال دقیق تک‌تک جمعیت‌های ممکن را می‌سازد.</li>
+        <li><strong>بیش‌پراکندگی (<code>Overdispersion φ</code>):</strong> در دنیای واقعی اگر باران ببارد یا ترافیک شود، غیبت آدم‌ها به هم وابسته می‌شود. با برآورد ضریب <code>φ</code> روی داده‌های Validation، بازه اطمینان ۸۰٪ و ۹۵٪ طوری پهن می‌شود که واقعاً رویدادهای آینده را پوشش دهد (پوشش واقعی ما: <strong>۸۰.۰٪</strong> و <strong>۹۶.۷٪</strong>!).</li>
+        <li><strong>بهینه‌سازی منصفانه هزینه و مثال واقعی <code>EVT-121</code>:</strong> با فرض هزینه سرریز ۲.۵ برابر صندلی خالی، در مقایسه منصفانه با <strong>نرخ ثابت تاریخی (Static Historical Rate)</strong>، میانگین هزینه در رویدادهای آموزشی دیده‌نشده از <code>21.37</code> به <strong><code>12.62</code> (~۴۰.۹٪ کاهش)</strong> و در ۳۴۴ جلسه واقعی پزشکی از <code>7.41</code> به <strong><code>4.82</code> (~۳۵.۰٪ کاهش)</strong> رسید. <br><em>مثال واقعی از خروجی تست (<code>EVT-121</code>):</em> رویدادی با ظرفیت <code>152</code> و <code>190</code> ثبت‌نام (۱۵۲ تاییدشده + ۳۸ لیست انتظار)؛ مدل پیش‌بینی <code>140.17</code> نفر را داد (بازه ۸۰٪: ۱۲۳ تا ۱۵۸) و پیشنهاد <strong>دعوت ۱۹ نفر از لیست انتظار</strong> را ارائه کرد — حضور واقعی <strong>۱۴۳ نفر</strong> بود (خطا فقط ۲.۸۳ نفر!).</li>
+        <li><strong>محدودیت صادقانه (<code>unseen_regs</code>):</strong> در پیش‌بینی ۲۰٪ انتهای ثبت‌نام‌ها درون رویدادها، تمرکز لیست انتظار باعث افزایش خطای کالیبراسیون (<code>ECE = 0.130</code>) و افت پوشش بازه به <code>65.3% / 83.3%</code> می‌شود؛ جایی که سیاست <code>Mean Only</code> هزینه میانگین کمی کمتری از بافر دارد (<code>3.46</code> در برابر <code>3.74</code>) اما با دو برابر نرخ سرریز (<code>20%</code> در برابر <code>9%</code>).</li>
+      </ol>
+      <h3>۳ سطل اقدام عملی برای هر ثبت‌نام (<code>Action Tiers</code>)</h3>
+      <div class="three-grid">
+        <div class="mini-card" style="background: var(--emerald-soft); border-color: #a7f3d0;">
+          <h4><span class="badge b-ok">Committed (≥۷۵٪)</span></h4>
+          <p>حضورشان تقریباً قطعی است؛ صندلی و منابع‌شان را رزرو در نظر بگیر.</p>
+        </div>
+        <div class="mini-card" style="background: var(--amber-soft); border-color: #fde68a;">
+          <h4><span class="badge b-warn">Persuadable (۴۰–۷۵٪)</span></h4>
+          <p>افراد متردد! بهترین هدف برای ارسال یادآور هدفمند ۴۸ ساعت قبل از رویداد.</p>
+        </div>
+        <div class="mini-card" style="background: var(--rose-soft); border-color: #fecdd3;">
+          <h4><span class="badge b-rose">High Risk (&lt;۴۰٪)</span></h4>
+          <p>احتمال غیبت بالاست؛ مبنای محاسبه تعداد مجاز برای دعوت از لیست انتظار.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="s8" class="section">
+      <div class="sec-head">
+        <div class="sec-icon">۸</div>
+        <div>
+          <h2>نقشه فایل‌های پروژه و کارکرد هر کدام</h2>
+          <div class="sec-sub">از کجا گزارش‌ها، نمودارها و داشبورد تعاملی را باز کنیم؟</div>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>نام فایل</th><th>کاربرد و توضیح</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>reports/dashboard.html</code></td><td>داشبورد تعاملی آفلاین (شبیه‌ساز ظرفیت، تست زنده یک فرد، سطل‌های اقدام و آپلودر CSV رویداد آینده با قابلیت دانلود CSV نمونه)</td></tr>
+          <tr><td><code>docs/presentation_script_8min.md</code></td><td>اسکریپت آماده ارائه ۸ دقیقه‌ای (با سناریوی <code>EVT-121</code> و پاسخ سوالات داوران)</td></tr>
+          <tr><td><code>reports/final_modeling_report_en.html</code> / <code>_fa.html</code></td><td>گزارش کامل نتایج، جداول مقایسه ۵ مدل، خط پایه <code>All-Attend</code>، تفکیک Cold-Start و نمودارهای SHAP و Calibration</td></tr>
+          <tr><td><code>notebooks/01_eda_and_data_audit.ipynb</code></td><td>مواد تکمیلی: نوت‌بوک ژوپیتر انگلیسی تحلیل اکتشافی و ممیزی کیفیت هر دو دیتاست</td></tr>
+          <tr><td><code>reports/presentation_analysis_guide_fa.html</code> و <code>learning_guide/</code></td><td>مواد تکمیلی مطالعه برای مرور مفاهیم کالیبراسیون، SHAP، تجمیع، ML و Git</td></tr>
+        </tbody>
+      </table>
+      <div class="callout c-indigo" style="margin-top:14px;">
+        <strong>شفافیت استفاده از ابزارهای هوش مصنوعی (AI Disclosure):</strong> در این پروژه از ابزار <strong>Antigravity (فقط مدل Hydrogen)</strong> برای اسکافولد کد پایتون، پیاده‌سازی رابط HTML/SVG داشبورد و نگارش مستندات استفاده شده است؛ طراحی مسئله، ممیزی نشت داده و سوگیری‌ها، انتخاب معیارها و راستی‌آزمایی تمام خروجی‌ها و ۸ تست <code>pytest</code> توسط تیم انجام و بررسی شده است.
+      </div>
+    </section>
+  </main>
+
+</div>
+</body>
+</html>
