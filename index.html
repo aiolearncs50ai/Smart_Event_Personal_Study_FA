@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>راهنمای مطالعه و ارائه — Smart Event Intelligence</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(160deg, #0b1120 0%, var(--bg) 60%, #111827 100%);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.85rem;
+      color: #fff;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    h2 {
+      margin: 28px 0 12px;
+      font-size: 1.15rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    a.card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card.featured {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: linear-gradient(135deg, var(--accent-soft), var(--card));
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .card-path {
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--green);
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>راهنمای شخصی مطالعه و ارائه</h1>
+      <p class="subtitle">فهرست تمام گزارش‌ها، درس‌های مفهومی و اسکریپت‌های ارائه پروژه Smart Event Intelligence</p>
+    </header>
+
+    <h2>شروع سریع و گزارش‌های اصلی</h2>
+    <div class="grid">
+      <a class="card featured" href="learning_guide/presenter_master_guide_fa.html">
+        <div class="card-title">راهنمای جامع ارائه‌دهنده (صفر تا صد)</div>
+        <div class="card-desc">نقطه شروع اصلی برای تسلط کامل روی پروژه و ارائه</div>
+        <div class="card-path">learning_guide/presenter_master_guide_fa.html</div>
+      </a>
+      <a class="card" href="complete_beginners_guide_fa.html">
+        <div class="card-title">راهنمای ساده کلی پروژه</div>
+        <div class="card-desc">توضیح روان و مرحله‌به‌مرحله برای شروع</div>
+        <div class="card-path">complete_beginners_guide_fa.html</div>
+      </a>
+      <a class="card" href="final_modeling_report_fa.html">
+        <div class="card-title">گزارش نهایی مدل‌سازی</div>
+        <div class="card-desc">گزارش کامل فارسی نتایج و ارزیابی مدل‌ها</div>
+        <div class="card-path">final_modeling_report_fa.html</div>
+      </a>
+      <a class="card" href="01_eda_and_data_audit_fa.html">
+        <div class="card-title">نوت‌بوک EDA و بررسی داده‌ها</div>
+        <div class="card-desc">تحلیل اکتشافی و ممیزی کیفیت داده‌ها</div>
+        <div class="card-path">01_eda_and_data_audit_fa.html</div>
+      </a>
+      <a class="card" href="presentation_analysis_guide_fa.html">
+        <div class="card-title">خلاصه تحلیل ارائه (فارسی)</div>
+        <div class="card-desc">نکات کلیدی و جمع‌بندی برای ارائه</div>
+        <div class="card-path">presentation_analysis_guide_fa.html</div>
+      </a>
+      <a class="card" href="README_FA.md">
+        <div class="card-title">فایل README فارسی</div>
+        <div class="card-desc">توضیحات کلی ساختار پوشه</div>
+        <div class="card-path">README_FA.md</div>
+      </a>
+    </div>
+
+    <h2>پوشه learning_guide</h2>
+    <div class="grid">
+      <a class="card" href="learning_guide/index.html">
+        <div class="card-title">فهرست ۳ درس مفهومی</div>
+        <div class="card-desc">صفحه فهرست بخش یادگیری</div>
+        <div class="card-path">learning_guide/index.html</div>
+      </a>
+      <a class="card" href="learning_guide/01_probability_calibration.html">
+        <div class="card-title">درس ۱: کالیبراسیون احتمال</div>
+        <div class="card-desc">Probability Calibration</div>
+        <div class="card-path">learning_guide/01_probability_calibration.html</div>
+      </a>
+      <a class="card" href="learning_guide/02_model_interpretability_shap.html">
+        <div class="card-title">درس ۲: تفسیرپذیری مدل و SHAP</div>
+        <div class="card-desc">Model Interpretability &amp; SHAP</div>
+        <div class="card-path">learning_guide/02_model_interpretability_shap.html</div>
+      </a>
+      <a class="card" href="learning_guide/03_event_aggregation_and_uncertainty.html">
+        <div class="card-title">درس ۳: تجمیع رویداد و عدم قطعیت</div>
+        <div class="card-desc">Event Aggregation &amp; Uncertainty</div>
+        <div class="card-path">learning_guide/03_event_aggregation_and_uncertainty.html</div>
+      </a>
+      <a class="card" href="learning_guide/presentation_dictionary_fa.html">
+        <div class="card-title">واژه‌نامه ارائه (فارسی)</div>
+        <div class="card-desc">اصطلاحات کلیدی و معادل‌های فارسی</div>
+        <div class="card-path">learning_guide/presentation_dictionary_fa.html</div>
+      </a>
+      <a class="card" href="learning_guide/spoken_pitch_script_en.html">
+        <div class="card-title">متن گفتاری ارائه (انگلیسی)</div>
+        <div class="card-desc">Spoken Pitch Script</div>
+        <div class="card-path">learning_guide/spoken_pitch_script_en.html</div>
+      </a>
+    </div>
+
+    <h2>پوشه presentation_notes</h2>
+    <div class="grid">
+      <a class="card" href="presentation_notes/presentation_analysis_guide_en.html">
+        <div class="card-title">راهنمای تحلیل ارائه (انگلیسی)</div>
+        <div class="card-desc">Presentation Analysis Guide (EN)</div>
+        <div class="card-path">presentation_notes/presentation_analysis_guide_en.html</div>
+      </a>
+      <a class="card" href="presentation_notes/presentation_script_8min.md">
+        <div class="card-title">اسکریپت ارائه ۸ دقیقه‌ای</div>
+        <div class="card-desc">فایل Markdown متن ارائه</div>
+        <div class="card-path">presentation_notes/presentation_script_8min.md</div>
+      </a>
+    </div>
+
+    <footer>Smart_Event_Personal_Study_FA — GitHub Pages Index</footer>
+  </div>
+</body>
+</html>
